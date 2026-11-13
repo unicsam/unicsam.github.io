@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ludo Sudo — Peer-to-Peer Tabletop Gaming Suite by Karya Nest</title>
-  <meta name="description" content="Decentralized peer-to-peer multiplayer tabletop gaming suite — Ludo, 16 Guti, Tic-Tac-Toe, and classic strategy games with encrypted voice chat, local Wi-Fi, and bot play.">
+  <title>Ludo Sudo — Board Games with Friends &amp; Family by Karya Nest</title>
+  <meta name="description" content="Play Ludo, Chess, 16 Guti, and Tic-Tac-Toe with friends and family. Enjoy live voice chat, offline Wi-Fi play without internet, and instant match links. No signups, no ads interruptions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -131,9 +131,9 @@
       padding: 0 24px;
     }
 
-    /* ── Hero (Split layout like Portl) ── */
+    /* ── Hero ── */
     .hero {
-      padding: 140px 0 80px;
+      padding: 130px 0 70px;
       display: flex;
       align-items: center;
       gap: 60px;
@@ -143,8 +143,22 @@
       flex: 1;
     }
 
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
     .hero-text h1 {
-      font-size: 2.5rem;
+      font-size: 2.6rem;
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.03em;
@@ -156,7 +170,7 @@
       line-height: 1.6;
       color: var(--text-secondary);
       margin-bottom: 28px;
-      max-width: 480px;
+      max-width: 500px;
     }
 
     .hero-actions {
@@ -173,7 +187,7 @@
       font-family: inherit;
       font-size: 0.875rem;
       font-weight: 600;
-      padding: 10px 20px;
+      padding: 11px 22px;
       border-radius: 8px;
       text-decoration: none;
       cursor: pointer;
@@ -225,6 +239,43 @@
       box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
     }
 
+    /* ── Highlights Bar ── */
+    .highlights {
+      padding-bottom: 70px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .highlight-item {
+      background: var(--card-bg);
+      padding: 20px 22px;
+    }
+
+    .highlight-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .highlight-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
     /* ── Features ── */
     .features {
       padding-bottom: 80px;
@@ -236,21 +287,21 @@
       color: var(--text-secondary);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 24px;
+      margin-bottom: 12px;
     }
 
     .section-heading {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
     .section-desc {
-      font-size: 0.9375rem;
+      font-size: 0.95rem;
       color: var(--text-secondary);
       line-height: 1.55;
-      max-width: 560px;
+      max-width: 600px;
       margin-bottom: 32px;
     }
 
@@ -270,52 +321,19 @@
     }
 
     .feature-card h3 {
-      font-size: 0.9375rem;
+      font-size: 1rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .feature-card p {
-      font-size: 0.8125rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* ── Specs / Architecture ── */
-    .specs {
-      padding-bottom: 80px;
-    }
-
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .spec-item {
-      background: var(--card-bg);
-      padding: 20px 24px;
-    }
-
-    .spec-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .spec-val {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--text);
+      line-height: 1.55;
     }
 
     /* ── Footer ── */
@@ -344,8 +362,8 @@
     @media (max-width: 768px) {
       .hero {
         flex-direction: column-reverse;
-        padding: 100px 0 48px;
-        gap: 32px;
+        padding: 96px 0 44px;
+        gap: 28px;
         text-align: left;
       }
       .hero-graphic img {
@@ -381,12 +399,13 @@
   <main>
     <section class="hero">
       <div class="hero-text">
-        <h1>Private multiplayer tabletop gaming with encrypted voice.</h1>
-        <p>A decentralized tabletop game suite running directly between devices. Play Ludo, 16 Guti, Tic-Tac-Toe, and classic strategy games online or over local Wi-Fi with encrypted voice chat — no phone numbers, no accounts, no central servers.</p>
+        <div class="hero-badge">4 Classic Board Games · 1 Fast App</div>
+        <h1>Play board games with friends &amp; family — anywhere.</h1>
+        <p>Your favorite games together with real-time voice chat. Jump into quick online matches, share a link on WhatsApp, or play on trips without using any mobile data. No passwords or account sign-ups needed.</p>
         <div class="hero-actions">
           <a href="https://play.google.com/store/apps/details?id=ludo.sudo" class="btn btn-primary" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 01-.61-1.637V3.45c0-.629.227-1.206.609-1.636zM15.207 13.414l2.42 2.42-12.016 6.84 9.596-9.26zm2.42-5.242l-2.42 2.42L5.61 1.332l12.017 6.84zM18.736 10.586l2.93 1.666c.866.492.866 1.294 0 1.786l-2.93 1.666-2.063-2.063 2.063-2.055z"/></svg>
-            Google Play Store
+            Download on Google Play
           </a>
           <a href="privacy.html" class="btn btn-secondary">
             Privacy Policy
@@ -398,62 +417,62 @@
       </div>
     </section>
 
-    <section class="specs">
-      <div class="section-label">Architecture</div>
-      <div class="specs-grid">
-        <div class="spec-item">
-          <span class="spec-label">Games Included</span>
-          <span class="spec-val">Ludo, 16 Guti, Tic-Tac-Toe &amp; more</span>
+    <section class="highlights">
+      <div class="section-label">At a Glance</div>
+      <div class="highlights-grid">
+        <div class="highlight-item">
+          <span class="highlight-label">Games Included</span>
+          <span class="highlight-val">Ludo, Chess, 16 Guti &amp; Tic-Tac-Toe</span>
         </div>
-        <div class="spec-item">
-          <span class="spec-label">Network Mode</span>
-          <span class="spec-val">Direct Peer-to-Peer</span>
+        <div class="highlight-item">
+          <span class="highlight-label">Live Voice Chat</span>
+          <span class="highlight-val">Built-in open mic &amp; push-to-talk</span>
         </div>
-        <div class="spec-item">
-          <span class="spec-label">Voice Channel</span>
-          <span class="spec-val">WebRTC (DTLS-SRTP)</span>
+        <div class="highlight-item">
+          <span class="highlight-label">No Internet Needed</span>
+          <span class="highlight-val">Local Wi-Fi, hotspot &amp; pass-and-play</span>
         </div>
-        <div class="spec-item">
-          <span class="spec-label">Local Play</span>
-          <span class="spec-val">mDNS Wi-Fi &amp; Hotspot</span>
+        <div class="highlight-item">
+          <span class="highlight-label">Zero Friction</span>
+          <span class="highlight-val">No account creation or phone numbers</span>
         </div>
       </div>
     </section>
 
     <section class="features" id="features">
-      <div class="section-label">Features</div>
-      <h2 class="section-heading">Built around device-to-device communication.</h2>
-      <p class="section-desc">Game moves and audio travel directly between players without intermediate servers logging your matches.</p>
+      <div class="section-label">Why You'll Love It</div>
+      <h2 class="section-heading">Built for fun, connection, and zero headaches.</h2>
+      <p class="section-desc">Everything you need to play with people you care about, whether they're across the world or sitting on the same couch.</p>
 
       <div class="feature-grid">
         <div class="feature-card">
-          <h3>Encrypted Voice Chat</h3>
-          <p>Audio is streamed directly between players over WebRTC. Memory-only, volatile processing that is never recorded or uploaded to external servers.</p>
+          <h3>Talk &amp; Laugh in Real-Time</h3>
+          <p>Crystal-clear voice chat is built directly into every game. Banter, cheer, and celebrate rolls together with Push-to-Talk or Open Mic options.</p>
         </div>
 
         <div class="feature-card">
-          <h3>Local Wi-Fi Discovery</h3>
-          <p>Automatic discovery over home Wi-Fi or mobile hotspots using Multicast DNS. Play locally in the same room with zero internet access required.</p>
+          <h3>Play on Trips Without Internet</h3>
+          <p>On flights, trains, road trips, or during power outages: connect phones over a personal hotspot or local Wi-Fi with zero data usage, or pass a single phone around.</p>
         </div>
 
         <div class="feature-card">
-          <h3>Cryptographic Identity</h3>
-          <p>No registration, phone numbers, or passwords. Your identity is a local cryptographic keypair saved in your device's private sandbox.</p>
+          <h3>Instant One-Tap Invites</h3>
+          <p>Send a match link via WhatsApp or text message. When your friend taps the link, they drop right into your room and the game begins.</p>
         </div>
 
         <div class="feature-card">
-          <h3>Direct Link Invites</h3>
-          <p>Share match invites via WhatsApp or message links with deep linking. Friends join directly into the room with one tap.</p>
+          <h3>No Accounts, No Passwords</h3>
+          <p>We don't ask for your email address, phone number, or social media logins. Just pick a nickname and start rolling dice immediately.</p>
         </div>
 
         <div class="feature-card">
-          <h3>Multi-Game Tabletop Suite</h3>
-          <p>Switch between Ludo, 16 Guti, and Tic-Tac-Toe within the same app. Built to support multiple classic board games under one unified P2P engine.</p>
+          <h3>Smart Offline Bots</h3>
+          <p>Playing alone? Practice against built-in AI bots with easy, medium, and hard difficulty levels that run smoothly even completely offline.</p>
         </div>
 
         <div class="feature-card">
-          <h3>Zero Third-Party Ads</h3>
-          <p>No ad banners, no tracking frameworks, and no advertising identifiers. The board remains clean and private.</p>
+          <h3>No Disruptive Video Ads</h3>
+          <p>No annoying full-screen popups freezing your dice roll, no scammy coin stores, and no trackers spying on your device. Just clean, uninterrupted games.</p>
         </div>
       </div>
     </section>
