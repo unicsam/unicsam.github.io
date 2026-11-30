@@ -220,18 +220,18 @@
     <div class="badge">Google Play Compliant Policy</div>
     <h1>Privacy Policy</h1>
     <div class="meta">
-      <strong>UPI Talking Machine</strong> (<code>com.karyanest.upi.voice</code>) &bull; Published by <strong>Karya Nest Softwares</strong> &bull; Effective Date: September 30, 2026
+      <strong>UPI Talking Machine</strong> (<code>com.karyanest.upi.voice</code>) &bull; Published by <strong>Karya Nest Softwares</strong> &bull; Effective Date: December 1, 2026
     </div>
 
     <div class="highlight-card">
-      <p>🛡️ <strong>Zero Data Transmission Commitment:</strong> UPI Talking Machine is designed from the ground up to protect your business privacy. All notification parsing, transaction logging, and voice synthesis happen <strong>100% locally on your device</strong>. No financial transaction details, bank account numbers, customer names, or voice audio are ever sent to remote servers or third parties.</p>
+      <p>🛡️ <strong>Zero Cloud Transmission Commitment:</strong> UPI Talking Machine is designed from the ground up to protect your business privacy. All notification parsing, transaction logging, and voice synthesis happen <strong>100% locally on your device</strong>. No financial transaction details, bank account numbers, customer names, or voice audio are ever uploaded to external servers, cloud services, or third parties. The optional Local Wi-Fi Ledger Server is <strong>disabled by default</strong> and operates strictly on your private local network or device when explicitly enabled by you with a password.</p>
     </div>
 
     <h2>1. Overview and Purpose</h2>
-    <p>UPI Talking Machine is a merchant utility application developed by <strong>Karya Nest Softwares</strong>. It functions as an on-device digital payment soundbox, converting incoming UPI payment notification alerts into clear, spoken voice confirmations in multiple Indian languages (including Hindi, Bengali, Assamese, and English). This enables shopkeepers and merchants to verify customer payments instantly without unlocking their phones.</p>
+    <p>UPI Talking Machine is a merchant utility application developed by <strong>Karya Nest Softwares</strong>. It functions as an on-device digital payment soundbox, converting incoming UPI payment notification alerts into clear, spoken voice confirmations in multiple Indian languages (including Hindi, Bengali, Assamese, and English). This enables shopkeepers and merchants to verify customer payments instantly without unlocking their phones, and optionally inspect or export local monthly statements from their computer over private Wi-Fi.</p>
 
     <h2>2. Information Collection and Processing</h2>
-    <p>We believe in absolute data minimization. UPI Talking Machine does not maintain user accounts, does not collect personal identifiers, and does not transmit data over the internet.</p>
+    <p>We believe in absolute data minimization. UPI Talking Machine does not maintain user accounts, does not collect personal identifiers, and never transmits data to remote servers or over the public internet.</p>
 
     <h3>2.1 Notification Access (BIND_NOTIFICATION_LISTENER_SERVICE)</h3>
     <div class="permission-item">
@@ -241,7 +241,7 @@
         <li><strong>Strict Targeting:</strong> The listener filters notifications exclusively from recognized UPI and banking applications (e.g., PhonePe, Google Pay, Paytm, BHIM, WhatsApp Pay).</li>
         <li><strong>Local In-Memory Parsing:</strong> Only the transaction amount and merchant/app details are extracted to construct the voice sequence.</li>
         <li><strong>Zero Message Interception:</strong> Personal messages, private chats, passwords, One-Time Passwords (OTPs), and unrelated app alerts are automatically ignored and never logged.</li>
-        <li><strong>Strictly On-Device:</strong> Notification contents are processed locally in real time and are never transmitted over the network.</li>
+        <li><strong>Strictly On-Device:</strong> Notification contents are processed locally in real time and are never transmitted to any remote server or cloud endpoint.</li>
       </ul>
     </div>
 
@@ -250,12 +250,20 @@
     <ul>
       <li>Review daily, weekly, or monthly transaction totals.</li>
       <li>Distinguish legitimate customer payments from potential ghost/scam alerts.</li>
-      <li>Export statements directly to CSV for bookkeeping.</li>
+      <li>Export statements directly to CSV or Excel (<code>.xlsx</code>) for bookkeeping.</li>
       <li>Clear or permanently delete transaction logs at any time via the in-app interface.</li>
     </ul>
 
+    <h3>2.3 Optional Local Wi-Fi Ledger Server (Disabled by Default)</h3>
+    <p>Merchants can optionally enable an on-device Local Web &amp; API Ledger Server in Settings to view transactions, browse monthly statements, download Excel reports, or connect a paired local merchant app (such as via QR pairing or local password authentication):</p>
+    <ul>
+      <li><strong>Off by Default:</strong> No local server runs and no network port is opened until you explicitly toggle the feature on and configure an access password.</li>
+      <li><strong>Private Local Network / Loopback Only:</strong> Data is served only on demand to authenticated requests on your local Wi-Fi network (<code>192.168.x.x</code> / LAN) or same-device localhost (<code>127.0.0.1</code>). The app never initiates outbound connections and never sends ledger data to the internet.</li>
+      <li><strong>Password &amp; QR Access Control:</strong> Both the web ledger interface and the local JSON API require your configured password (or a freshly scanned pairing QR generated on your phone).</li>
+    </ul>
+
     <h2>3. Android System Permissions</h2>
-    <p>The application requests only permissions essential for its core soundbox operation:</p>
+    <p>The application requests only permissions essential for its soundbox and optional local ledger operations:</p>
 
     <div class="permission-item">
       <strong>Notification Listener (android.permission.BIND_NOTIFICATION_LISTENER_SERVICE)</strong>
@@ -269,12 +277,22 @@
 
     <div class="permission-item">
       <strong>Post Notifications (android.permission.POST_NOTIFICATIONS)</strong>
-      <p>Used to display persistent service status and playback controls on Android 13+ devices.</p>
+      <p>Used to display persistent service status and local server status alerts on Android 13+ devices.</p>
     </div>
 
     <div class="permission-item">
       <strong>Start at Boot (android.permission.RECEIVE_BOOT_COMPLETED)</strong>
       <p>Automatically restarts the soundbox listening engine whenever the device is rebooted, ensuring continuous merchant coverage.</p>
+    </div>
+
+    <div class="permission-item">
+      <strong>Local Network Socket Access (android.permission.INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE)</strong>
+      <p>Required by the Android operating system solely to open a local TCP/HTTP socket and display your phone's local Wi-Fi IP address when you turn on the optional Local Wi-Fi Ledger Server. The app does not use internet access to upload analytics, telemetry, or transaction data to external servers.</p>
+    </div>
+
+    <div class="permission-item">
+      <strong>Foreground Data Sync Service (android.permission.FOREGROUND_SERVICE_DATA_SYNC)</strong>
+      <p>Used exclusively while the optional Local Wi-Fi Ledger Server is active so your computer or paired shopkeeper app can reliably read ledger statements without Android suspending the local server.</p>
     </div>
 
     <h2>4. Third-Party Services</h2>
@@ -285,8 +303,8 @@
     </ul>
     <p>Neither third-party service receives payment credentials or financial records from UPI Talking Machine.</p>
 
-    <h2>5. Data Security & Retention</h2>
-    <p>All local transaction logs are protected by Android's sandbox isolation and cannot be accessed by other installed apps. Uninstalling the app permanently purges all local databases and transaction histories from your device.</p>
+    <h2>5. Data Security &amp; Retention</h2>
+    <p>By default, all local transaction logs remain isolated in Android's private application sandbox and cannot be accessed by external devices or other apps. If you explicitly turn on the optional Local Wi-Fi Ledger Server, read access over your private Wi-Fi or local loopback requires the password you set. Uninstalling the app permanently purges all local databases and transaction histories from your device.</p>
 
     <h2>6. Children's Privacy</h2>
     <p>UPI Talking Machine is intended for adult business merchants and shop owners. We do not knowingly collect information from children under the age of 13.</p>
