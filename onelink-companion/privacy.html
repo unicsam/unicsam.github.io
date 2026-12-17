@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Onelink Companion</title>
+  <meta name="description"
+    content="Official Privacy Policy, Accessibility Disclosure, and Global Data Protection Compliance for Onelink Companion (com.onelink.companion) by Karya Nest.">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --ok-bg: rgba(22, 163, 74, 0.1);
+      --ok-text: #15803d;
+      --warn-bg: rgba(217, 119, 6, 0.1);
+      --warn-text: #b45309;
+    }
+
+    body.dark {
+      --bg: #0b0f17;
+      --bg-subtle: #111827;
+      --card-bg: #141c29;
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border: #1f293d;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --ok-bg: rgba(34, 197, 94, 0.15);
+      --ok-text: #4ade80;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --warn-text: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.72;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand:hover {
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--text-secondary);
+      color: var(--text);
+    }
+
+    .theme-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .icon-sun {
+      display: none;
+    }
+
+    .icon-moon {
+      display: block;
+    }
+
+    body.dark .icon-sun {
+      display: block;
+    }
+
+    body.dark .icon-moon {
+      display: none;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 96px 24px 80px;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .app-meta {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .highlight-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 20px 0 28px;
+    }
+
+    .highlight-card.prominent {
+      border-left: 4px solid var(--accent);
+    }
+
+    .highlight-card h3 {
+      margin-top: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .highlight-card p:last-child,
+    .highlight-card ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .toc {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 36px;
+    }
+
+    .toc-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 20px;
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+    }
+
+    .toc-grid li {
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 44px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    ul,
+    ol {
+      padding-left: 22px;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong,
+    p strong {
+      color: var(--text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 26px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    td:has(.pill) {
+      min-width: 170px;
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .pill-local {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-opt {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    .law-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      background: var(--card-bg);
+    }
+
+    .law-block h3 {
+      margin-top: 0;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0 24px;
+    }
+
+    footer {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media print {
+      header,
+      .theme-btn {
+        display: none;
+      }
+
+      main {
+        padding-top: 12px;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="../index.html" class="nav-brand">Karya Nest</a>
+      <div class="nav-right">
+        <a href="../index.html" class="nav-link">All Apps</a>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle color theme">
+          <svg class="icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <svg class="icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <div class="app-meta">
+      <strong>Onelink Companion</strong> (<code>com.onelink.companion</code>) &bull;
+      Effective Date: December 18, 2026 &bull; Last Updated: December 18, 2026
+    </div>
+
+    <div class="badges">
+      <span class="badge"><span class="badge-dot"></span> Zero Server Data Collection</span>
+      <span class="badge"><span class="badge-dot"></span> Home Wi-Fi Operation Only</span>
+      <span class="badge"><span class="badge-dot"></span> Zero Ads &amp; Zero Tracking</span>
+      <span class="badge"><span class="badge-dot"></span> Google Play Policy Compliant</span>
+    </div>
+
+    <div class="highlight-card prominent">
+      <h3>Plain-Language Summary</h3>
+      <p><strong>Onelink Companion</strong> is a local-first Android TV utility published by <strong>Karya Nest</strong>
+        (Indie Developer). We do not require accounts, operate cloud databases, run analytics trackers, or show ads. Your
+        remote shortcuts, routines, macros, Digital Wellbeing settings, paired phone records, and wireless cursor controls
+        stay strictly on your TV and your home Wi-Fi network. We never collect, read, sell, share, or upload your screen
+        content, passwords, watch history, or personal data.</p>
+    </div>
+
+    <nav class="toc" aria-label="Privacy Policy Sections">
+      <div class="toc-title">Table of Contents</div>
+      <ul class="toc-grid">
+        <li><a href="#controller">1. Developer &amp; Data Controller Identity</a></li>
+        <li><a href="#scope">2. Scope &amp; Application Overview</a></li>
+        <li><a href="#accessibility">3. Prominent Disclosure: AccessibilityService API</a></li>
+        <li><a href="#data-processing">4. Data Processed Locally &amp; on Home Wi-Fi</a></li>
+        <li><a href="#data-safety">5. Google Play Data Safety Alignment</a></li>
+        <li><a href="#permissions">6. Permissions &amp; System Access</a></li>
+        <li><a href="#third-party">7. Third-Party Services &amp; External Links</a></li>
+        <li><a href="#retention-deletion">8. Security, Retention &amp; Data Deletion</a></li>
+        <li><a href="#global-laws">9. Global &amp; Country-Specific Privacy Rights</a></li>
+        <li><a href="#children">10. Children's Privacy &amp; Play Families Compliance</a></li>
+        <li><a href="#changes">11. Changes to This Privacy Policy</a></li>
+        <li><a href="#contact">12. Privacy Contact &amp; Grievance Redressal</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="controller">1. Developer &amp; Data Controller Identity</h2>
+    <p>This Privacy Policy explains how <strong>Karya Nest</strong> ("we", "us", or "our"), the developer named on the
+      Google Play Store listing for <strong>Onelink Companion</strong>, handles user data, permissions, and privacy:</p>
+    <ul>
+      <li><strong>Developer / Data Controller:</strong> Karya Nest (Indie Developer / Karya Nest Softwares)</li>
+      <li><strong>Application &amp; Package ID:</strong> Onelink Companion (<code>com.onelink.companion</code>)</li>
+      <li><strong>Official Website:</strong> <a href="https://karyanest.com" target="_blank"
+          rel="noopener noreferrer">https://karyanest.com</a></li>
+      <li><strong>Privacy, Support &amp; Data Rights Email:</strong> <a
+          href="mailto:help@karyanest.com">help@karyanest.com</a></li>
+    </ul>
+
+    <h2 id="scope">2. Scope &amp; Application Overview</h2>
+    <p>This Privacy Policy applies to the <strong>Onelink Companion</strong> Android TV application distributed via Google
+      Play and official Karya Nest channels. Onelink Companion pairs locally with compatible mobile remote applications
+      on your home Wi-Fi network (such as <em>TV Link Remote</em> and <em>Onelink Remote</em>) to provide:</p>
+    <ul>
+      <li>An optional wireless on-screen mouse cursor controlled from your paired phone over home Wi-Fi (Onelink Bridge).</li>
+      <li>Customizable remote <strong>Button Shortcuts</strong>, scheduled/startup <strong>Routines</strong>, and action
+        <strong>Macros</strong> on your Android TV.</li>
+      <li>Local <strong>Digital Wellbeing</strong> tools (an optional TV corner clock, eye-break reminders, and a daily
+        watch-time alert kept strictly on your TV).</li>
+      <li>An optional, off-by-default <strong>Direct App Launch Bridge</strong> allowing your paired phone remote on your
+        home Wi-Fi to launch installed TV apps directly.</li>
+    </ul>
+    <p>Companion phone applications remain governed by their own respective Google Play Store listings and privacy
+      policies.</p>
+
+    <h2 id="accessibility">3. Prominent Disclosure: Android AccessibilityService API Usage</h2>
+    <div class="highlight-card prominent">
+      <h3>AccessibilityService Prominent Disclosure</h3>
+      <p><strong>Onelink Companion</strong> offers user-initiated features powered by Android's
+        <strong>AccessibilityService API</strong> under the service label <strong>Onelink Mouse Cursor</strong>. Before
+        you are directed to Android TV Accessibility settings, the app displays a clear in-app disclosure prompt titled
+        <em>&ldquo;Enable On-Screen Mouse Control&rdquo;</em> explaining how the permission is used and giving you an
+        explicit choice (<em>&ldquo;Not now&rdquo;</em> or <em>&ldquo;I Agree &mdash; Open Settings&rdquo;</em>).</p>
+    </div>
+
+    <p>In strict compliance with the <strong>Google Play AccessibilityService API Policy</strong>, we commit to the
+      following binding limits:</p>
+    <ul>
+      <li><strong>Permitted Functional Purposes Only:</strong> The <strong>Onelink Mouse Cursor</strong> accessibility
+        service is used solely to:
+        <ol>
+          <li>Display an on-screen mouse cursor and execute touch, click, hold, and scroll gestures triggered by your
+            paired phone remote over home Wi-Fi.</li>
+          <li>Listen selectively for physical remote control button presses that you explicitly assigned to a
+            <strong>Button Shortcut</strong>, <strong>Macro</strong>, or cursor location trigger.</li>
+          <li>Display optional, user-enabled <strong>Digital Wellbeing</strong> screen banners and clock overlays.</li>
+        </ol>
+      </li>
+      <li><strong>No Screen Reading or UI Scraping:</strong> The service is configured without window-content inspection
+        privileges. It <strong>cannot and does not</strong> read, scan, record, or collect on-screen text, app contents,
+        notifications, search queries, passwords, OTPs, payment fields, or viewing habits.</li>
+      <li><strong>No Keystroke Logging:</strong> Key event handling is restricted strictly to remote button shortcuts you
+        choose to configure. We never monitor, log, or record keyboard typing, text inputs, or credentials.</li>
+      <li><strong>No Unauthorized Actions or Call Recording:</strong> We never use Accessibility privileges to alter
+        device settings without permission, prevent uninstallation or service deactivation, bypass Android privacy
+        controls, automate deceptive clicks/ads, or record call audio.</li>
+      <li><strong>Zero External Transmission or Sharing:</strong> Nothing processed through the AccessibilityService API is
+        ever transmitted to external servers, profiled, sold, or shared with third parties.</li>
+      <li><strong>Optional &amp; Revocable Anytime:</strong> Turning on Accessibility is completely optional, and you can
+        disable it at any moment in <em>Android TV Settings &gt; Device Preferences &gt; Accessibility &gt; Onelink
+          Mouse Cursor</em>.</li>
+    </ul>
+
+    <h2 id="data-processing">4. Data Processed Locally &amp; on Home Wi-Fi</h2>
+    <p>Onelink Companion stores preferences solely in private on-device app storage on your Android TV. Local
+      communication occurs directly between your TV and your paired phones over your home Wi-Fi network:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Description</th>
+            <th>Purpose</th>
+            <th>Where It Stays</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Local Pairing Information</strong></td>
+            <td>Paired phone display name, local device pairing record, and session authentication token.</td>
+            <td>Verifying your trusted phone remotes so unapproved devices on Wi-Fi cannot control your cursor or TV.</td>
+            <td><span class="pill pill-local">TV Private Storage &amp; Home Wi-Fi Only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Shortcuts, Routines, Macros &amp; Cursor Settings</strong></td>
+            <td>Mapped remote buttons, chosen target actions/apps, pointer speed/size, auto-hide toggle, and scheduled
+              routine settings.</td>
+            <td>Running the shortcuts, routines, macros, and cursor preferences you set up.</td>
+            <td><span class="pill pill-local">TV Private Storage Only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Digital Wellbeing Timer Data</strong></td>
+            <td>Daily TV active watch-time counter, clock corner preference, eye-break interval, and daily watch limit.</td>
+            <td>Showing the optional clock overlay and gentle break/limit reminders to household viewers.</td>
+            <td><span class="pill pill-local">TV Private Storage Only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Launchable TV App List</strong></td>
+            <td>Names and app identifiers of launchable apps installed on your TV.</td>
+            <td>Letting you choose apps for Button Shortcuts/Routines, and&mdash;only when you opt in to <em>Direct App
+                Launch Bridge</em>&mdash;displaying launchable apps on your paired home Wi-Fi phone remote.</td>
+            <td><span class="pill pill-opt">TV Storage (Optional Home Wi-Fi Opt-In)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Voluntary Support Emails</strong></td>
+            <td>Your email address and inquiry text only if you write to <code>help@karyanest.com</code>.</td>
+            <td>Answering customer support questions or fulfilling legal/privacy requests.</td>
+            <td><span class="pill pill-ok">Direct Email Only (On Request)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Information We Never Collect or Access:</strong> We never ask for or collect your real name, phone number,
+      postal address, GPS location, camera feed, microphone audio, contacts, SMS, call history, browser history, video
+      streaming history, credit cards/financial info, or advertising IDs.</p>
+
+    <h2 id="data-safety">5. Google Play Data Safety Alignment</h2>
+    <p>In direct alignment with Google Play Console's Data Safety section:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Google Play Data Safety Criterion</th>
+            <th>Status</th>
+            <th>Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>User Data Collected by Karya Nest Servers</strong></td>
+            <td><span class="pill pill-ok">None (0%)</span></td>
+            <td>Karya Nest operates no remote databases, cloud accounts, analytics pipelines, or crash servers for this
+              app.</td>
+          </tr>
+          <tr>
+            <td><strong>Data Shared with Third Parties (Ads, Analytics, Brokers)</strong></td>
+            <td><span class="pill pill-ok">None (0%)</span></td>
+            <td>Zero data is shared with advertisers, analytics providers, data brokers, or third parties.</td>
+          </tr>
+          <tr>
+            <td><strong>Installed App Inventory Visibility</strong></td>
+            <td><span class="pill pill-opt">Local &amp; Opt-In Only</span></td>
+            <td>Launchable TV apps are read locally for user shortcuts and shared strictly with your paired phone on
+              home Wi-Fi only if you turn on <em>Direct App Launch Bridge</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>Transmission Scope &amp; Security</strong></td>
+            <td><span class="pill pill-local">Home Wi-Fi Only</span></td>
+            <td>Pairing and remote controls use authenticated local home-network communication and never leave your Wi-Fi
+              network for external cloud servers.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="permissions">6. Permissions &amp; System Access</h2>
+    <p>Onelink Companion follows strict least-privilege principles and requests only the system permissions needed for
+      user-facing TV companion functions:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>System Capability / Permission</th>
+            <th>Type</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Accessibility Service</strong> (<em>Onelink Mouse Cursor</em>)</td>
+            <td>Sensitive / Assistive</td>
+            <td>Draws the wireless cursor and optional wellbeing overlays, executes phone-controlled pointer gestures, and
+              handles mapped remote shortcuts. Never inspects screen content or passwords.</td>
+          </tr>
+          <tr>
+            <td><strong>Network / Home Wi-Fi Access</strong></td>
+            <td>Local Network</td>
+            <td>Enables local discovery and direct communication between your TV and paired phones on the same home Wi-Fi
+              network. Never contacts remote ad, analytics, or developer servers.</td>
+          </tr>
+          <tr>
+            <td><strong>Run at Startup</strong></td>
+            <td>System Boot Event</td>
+            <td>Restores your saved TV startup routines and Digital Wellbeing timers after the TV restarts.</td>
+          </tr>
+          <tr>
+            <td><strong>Launchable Apps Visibility</strong></td>
+            <td>Scoped App List</td>
+            <td>Lists user-launchable TV apps locally for Button Shortcuts, Routines, Macros, and the optional opt-in
+              Direct App Launch Bridge. Does not use broad all-package scanning permissions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Sensitive Permissions Not Requested:</strong> Onelink Companion does <strong>not</strong> request Camera,
+      Microphone/Audio Recording, Precise or Approximate Location, Contacts, Storage/Photos, Call/SMS Logs, Exact Alarm
+      scheduling, or Advertising ID permissions.</p>
+
+    <h2 id="third-party">7. Third-Party Services &amp; External Links</h2>
+    <ul>
+      <li><strong>Zero Advertising, Analytics, Crash, or Payment SDKs:</strong> The app contains <strong>no</strong> ad
+        networks, analytics trackers, crash reporters, or in-app billing SDKs.</li>
+      <li><strong>Google Play Links via Setup QR Codes:</strong> Setup screens may display QR codes pointing your mobile
+        phone to official Google Play Store pages for compatible companion remote apps (<em>TV Link Remote</em> and
+        <em>Onelink Remote</em>). Opening those store pages on your phone is governed by the <a
+          href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy
+          Policy</a>.</li>
+    </ul>
+
+    <h2 id="retention-deletion">8. Security, Retention &amp; Data Deletion</h2>
+    <p>In compliance with Google Play's <strong>Data Deletion Policy</strong> (for apps without user accounts):</p>
+    <ul>
+      <li><strong>On-Device Isolation:</strong> Paired phone tokens, shortcuts, routines, macros, and local Digital
+        Wellbeing counters stay inside Android's protected app storage sandbox on your TV.</li>
+      <li><strong>User Network Responsibility:</strong> Because pairing and control occur on your home Wi-Fi, pair only
+        trusted household phones and protect your router with WPA2/WPA3 security.</li>
+      <li><strong>Retention:</strong> On-device settings persist only while installed and configured. Any support emails
+        you choose to send to <a href="mailto:help@karyanest.com">help@karyanest.com</a> are retained only as long as
+        needed to resolve your request or meet legal obligations.</li>
+      <li><strong>How to Delete All Data Immediately (No Account Needed):</strong>
+        <ol>
+          <li><strong>Unpair Devices:</strong> In Onelink Companion, go to <em>Onelink Bridge &gt; Connected Devices</em>
+            and choose <em>Remove</em> or <em>Forget all</em>.</li>
+          <li><strong>Remove Shortcuts, Routines, or Macros:</strong> Delete individual items directly from their
+            tabs.</li>
+          <li><strong>Reset Screen-Time Counter:</strong> Open <em>Digital Wellbeing &gt; Reset Today's Watch Time</em>.</li>
+          <li><strong>Disable Accessibility Access:</strong> Open Android TV <em>Settings &gt; Device Preferences &gt;
+              Accessibility &gt; Onelink Mouse Cursor</em> and toggle it off.</li>
+          <li><strong>Complete Wipe:</strong> Open Android TV <em>Settings &gt; Apps &gt; Onelink Companion</em> and
+            select <strong>Clear data</strong> or <strong>Uninstall</strong> to permanently erase all local preferences
+            and pairing tokens.</li>
+          <li><strong>Delete Email Support History:</strong> Write to <a
+              href="mailto:help@karyanest.com">help@karyanest.com</a> requesting erasure of prior correspondence.</li>
+        </ol>
+      </li>
+    </ul>
+
+    <h2 id="global-laws">9. Global &amp; Country-Specific Privacy Rights</h2>
+    <p>Because Onelink Companion operates locally without server-side data harvesting, automated profiling, behavioral
+      advertising, or third-party data sharing, it upholds strong privacy-by-default protections worldwide alongside the
+      following statutory rights:</p>
+
+    <div class="law-block">
+      <h3>9.1 European Economic Area (EEA), United Kingdom &amp; Switzerland (EU GDPR, UK GDPR &amp; Swiss FADP)</h3>
+      <ul>
+        <li><strong>Lawful Bases (Art. 6(1) GDPR / UK GDPR):</strong> Optional features rely on your explicit
+          <strong>Consent</strong> (Art. 6(1)(a) &mdash; turning on Accessibility or Direct App Launch Bridge) and
+          <strong>Functional Necessity</strong> (Art. 6(1)(b) &mdash; storing your chosen shortcuts, routines, pairing
+          records, and timers locally on your TV). Support emails rely on <strong>Legitimate Interests</strong> (Art.
+          6(1)(f) &mdash; answering your inquiry).</li>
+        <li><strong>No Special Category Data or Automated Profiling:</strong> Zero Art. 9 special-category data is
+          collected, and zero Art. 22 automated profiling or decision-making occurs.</li>
+        <li><strong>No Cross-Border App Data Transfers (Chapter V GDPR / UK IDTA / FADP):</strong> App settings and Wi-Fi
+          pairing remain inside your home hardware and local network.</li>
+        <li><strong>Your Statutory Rights:</strong> Right of access (Art. 15), rectification (Art. 16), erasure (Art. 17),
+          restriction (Art. 18), portability (Art. 20), objection (Art. 21), withdrawal of consent at any time, and the
+          right to lodge a complaint with your EU supervisory authority, the <strong>UK ICO</strong>, or the <strong>Swiss
+            FDPIC</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="law-block">
+      <h3>9.2 United States &mdash; California (CCPA / CPRA, CalOPPA) &amp; US State Privacy Laws</h3>
+      <p>This notice covers residents of <strong>California</strong> (CCPA/CPRA, CalOPPA) and all US states with
+        comprehensive privacy laws (including <strong>Virginia VCDPA</strong>, <strong>Colorado CPA</strong>,
+        <strong>Connecticut CTDPA</strong>, <strong>Utah UCPA</strong>, <strong>Texas TDPSA</strong>, <strong>Oregon
+          OCPA</strong>, <strong>Florida FDBR</strong>, <strong>Montana MCDPA</strong>, <strong>Tennessee TIPA</strong>,
+        <strong>Iowa ICDPA</strong>, <strong>Delaware DPDPA</strong>, <strong>Nebraska NDPA</strong>, <strong>New
+          Hampshire NHPA</strong>, <strong>New Jersey NJDPA</strong>, <strong>Maryland MODPA</strong>, and
+        <strong>Minnesota MCDPA</strong>):</p>
+      <ul>
+        <li><strong>Zero &ldquo;Sale&rdquo; or &ldquo;Sharing&rdquo; of Personal Information:</strong> Over the past 12
+          months and ongoing, Karya Nest has <strong>never sold</strong> personal information and has <strong>never
+            shared</strong> personal information for cross-context behavioral or targeted advertising (including for users
+          under 16).</li>
+        <li><strong>Sensitive Personal Information:</strong> We do not collect or use sensitive personal information to
+          infer user characteristics.</li>
+        <li><strong>Your Consumer Rights:</strong> Right to know/access, delete, correct, opt out of sales/sharing/ads
+          (none occur), limit sensitive information use, and <strong>Right to Non-Discrimination</strong>.</li>
+        <li><strong>CalOPPA, Do Not Track (DNT) &amp; Global Privacy Control (GPC):</strong> Neither this site nor Onelink
+          Companion tracks users over time or across third-party services, nor uses advertising cookies.</li>
+        <li><strong>Requests &amp; Appeals:</strong> Contact <a href="mailto:help@karyanest.com">help@karyanest.com</a>
+          (or via an authorized agent). Verified requests and appeals are answered within 45 days.</li>
+      </ul>
+    </div>
+
+    <div class="law-block">
+      <h3>9.3 India &mdash; Digital Personal Data Protection Act, 2023 (DPDP Act) &amp; IT Rules</h3>
+      <ul>
+        <li><strong>Notice, Consent &amp; Purpose Limitation (Sections 4&ndash;6):</strong> Optional capabilities are
+          explained clearly before activation; consent is free, specific, informed, unconditional, and revocable anytime
+          inside app controls or TV Settings.</li>
+        <li><strong>Data Principal Rights (Sections 11&ndash;14):</strong> Right to obtain a summary of personal data (if
+          any), seek correction/completion/updating/erasure, grievance redressal, and nominate another person in the event
+          of death or incapacity.</li>
+        <li><strong>Children Under 18 (Section 9):</strong> Zero tracking, behavioral monitoring, or targeted advertising
+          directed at children.</li>
+        <li><strong>Grievance Officer (Section 13 DPDP Act &amp; IT Rules):</strong> Grievance Officer &mdash; Karya
+          Nest, Email: <a href="mailto:help@karyanest.com">help@karyanest.com</a> (Subject: <em>&ldquo;DPDP Grievance &mdash;
+            Onelink Companion&rdquo;</em>), resolved within 30 days (or shorter statutory limits), with right to
+          approach the Data Protection Board of India thereafter.</li>
+      </ul>
+    </div>
+
+    <div class="law-block">
+      <h3>9.4 Brazil &mdash; Lei Geral de Prote&ccedil;&atilde;o de Dados (LGPD, Law No. 13.709/2018)</h3>
+      <ul>
+        <li><strong>Legal Bases (Art. 7):</strong> Explicit consent (Art. 7, I) for optional Accessibility/Bridge features
+          and performance of user-requested local functionality (Art. 7, V).</li>
+        <li><strong>Rights (Art. 18):</strong> Confirmation, access, correction, anonymization/blocking/deletion of
+          unnecessary data, portability, information on public/private sharing (none), consent refusal info, revocation,
+          and right to petition the <strong>ANPD</strong>.</li>
+        <li><strong>DPO / Encarregado:</strong> <a href="mailto:help@karyanest.com">help@karyanest.com</a>.</li>
+      </ul>
+    </div>
+
+    <div class="law-block">
+      <h3>9.5 Canada (PIPEDA &amp; Quebec Law 25), Australia (APPs), Japan (APPI), South Korea (PIPA) &amp; Singapore (PDPA)</h3>
+      <ul>
+        <li><strong>Canada (PIPEDA &amp; Quebec Law 25):</strong> Meaningful consent prior to optional capabilities, no
+          cross-border transfers from the app, Privacy Officer access via <a
+            href="mailto:help@karyanest.com">help@karyanest.com</a>, and escalation rights to the OPC or CAI.</li>
+        <li><strong>Australia (Privacy Act 1988 &amp; APPs 1&ndash;13):</strong> Openness, data minimization, security,
+          no overseas disclosure from the app, and escalation to the <strong>OAIC</strong> if unresolved.</li>
+        <li><strong>Japan (APPI), South Korea (PIPA) &amp; Singapore (PDPA):</strong> Zero third-party transfers, zero
+          external processors, and full access/correction/deletion support via <a
+            href="mailto:help@karyanest.com">help@karyanest.com</a>.</li>
+      </ul>
+    </div>
+
+    <h2 id="children">10. Children's Privacy &amp; Google Play Families Compliance</h2>
+    <p>Onelink Companion is a general household TV utility and is not specifically directed to children under 13 (or the
+      applicable digital consent age in your country, such as 13&ndash;16 in Europe or under 18 in India). In compliance
+      with <strong>COPPA</strong> and <strong>Google Play Families Policies</strong>:</p>
+    <ul>
+      <li>We do not knowingly collect, solicit, or retain personal data from children.</li>
+      <li>The app displays zero advertisements and uses zero profiling or behavioral tracking.</li>
+      <li>Optional local <strong>Digital Wellbeing</strong> features (corner clock, eye-break reminders, and daily
+        screen-time alerts) help families promote balanced TV viewing strictly offline.</li>
+      <li>Parents or guardians who believe a child sent personal information via voluntary support email may write to <a
+          href="mailto:help@karyanest.com">help@karyanest.com</a> for immediate deletion.</li>
+    </ul>
+
+    <h2 id="changes">11. Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy periodically to reflect app updates, Google Play policy changes, or legal
+      requirements. Revisions are posted on this page with an updated <em>&ldquo;Effective Date&rdquo;</em> and
+      <em>&ldquo;Last Updated&rdquo;</em> notice, and any material changes affecting sensitive permissions will be
+      highlighted clearly inside the app.</p>
+
+    <h2 id="contact">12. Privacy Contact &amp; Grievance Redressal</h2>
+    <p>For any privacy questions, Google Play Accessibility inquiries, data requests, or grievances regarding
+      <strong>Onelink Companion</strong> (<code>com.onelink.companion</code>), please contact:</p>
+    <ul>
+      <li><strong>Developer / Controller:</strong> Karya Nest (Indie Developer / Karya Nest Softwares)</li>
+      <li><strong>Email:</strong> <a href="mailto:help@karyanest.com">help@karyanest.com</a></li>
+      <li><strong>Website:</strong> <a href="https://karyanest.com" target="_blank"
+          rel="noopener noreferrer">https://karyanest.com</a></li>
+    </ul>
+
+    <hr>
+
+    <footer>
+      <div>&copy; 2026 Karya Nest. All rights reserved.</div>
+      <div>
+        <a href="../index.html">Karya Nest Home</a> &bull;
+        <a href="mailto:help@karyanest.com">help@karyanest.com</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.body.classList.add('dark');
+    }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+
+</html>
