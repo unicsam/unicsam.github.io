@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "ludosudo",
+      "packageName": "ludo.sudo",
+      "name": "Ludo Sudo",
+      "tagline": "Decentralized P2P tabletop gaming suite with voice chat",
+      "platform": "mobile",
+      "status": "testing",
+      "region": "global",
+      "confidence": 4,
+      "requires": [],
+      "icon": "ludosudo/icon.webp",
+      "promoUrl": "",
+      "features": [
+        "Online P2P & offline local Wi-Fi multiplayer",
+        "Real-time encrypted voice chat",
+        "4 classic games: Ludo, Chess, 16 Guti & Tic-Tac-Toe",
+        "No logins, serverless, and zero ads"
+      ]
+    },
+    {
+      "id": "lightweb",
+      "packageName": "com.lightweb",
+      "name": "LightWeb Browser",
+      "tagline": "Fast, ad-free web browser for Android TV & Google TV",
+      "platform": "tv",
+      "status": "published",
+      "region": "global",
+      "confidence": 3,
+      "requires": [],
+      "icon": "lightweb/lightweb_icon.png",
+      "promoUrl": "",
+      "features": [
+        "Engineered specifically for Android TV & Google TV remotes",
+        "Mozilla GeckoView with uBlock Origin & WebExtensions",
+        "Precision virtual mouse cursor",
+        "4K hardware-accelerated video playback"
+      ]
+    },
+    {
+      "id": "portl",
+      "packageName": "com.karyanest.portl",
+      "name": "Portl Share",
+      "tagline": "Local file transfer across all your devices",
+      "platform": "mobile",
+      "status": "testing",
+      "region": "global",
+      "confidence": 4,
+      "requires": ["wifi"],
+      "icon": "portl/portl_icon.png",
+      "promoUrl": "",
+      "features": [
+        "Direct device-to-device local Wi-Fi transfers",
+        "No internet required, no cloud, no file size limits",
+        "Browser sync without installing on the receiver",
+        "Works across Android, Windows, macOS, Linux & iOS"
+      ]
+    },
+    {
+      "id": "onelink",
+      "packageName": "com.karyanest.onelink.remote",
+      "name": "OneLink Remote",
+      "tagline": "Universal Bluetooth HID remote control",
+      "platform": "mobile",
+      "status": "published",
+      "region": "global",
+      "confidence": 5,
+      "requires": ["hid"],
+      "icon": "onelink/onelink_icon.png",
+      "promoUrl": "",
+      "features": [
+        "Works 100% offline via Bluetooth HID",
+        "Keyboard, numpad, touchpad, gamepad, TV remote & air mouse",
+        "No Wi-Fi or companion software needed",
+        "Multi-device pairing and instant switching"
+      ]
+    },
+    {
+      "id": "onelink-companion",
+      "packageName": "com.onelink.companion",
+      "name": "Onelink Companion",
+      "tagline": "Direct app launch bridge for Android TV",
+      "platform": "tv",
+      "status": "testing",
+      "region": "global",
+      "confidence": 3,
+      "requires": [],
+      "icon": "",
+      "promoUrl": "",
+      "features": [
+        "Lightweight local app launch bridge for Android TV",
+        "No broad all-package scanning permissions"
+      ]
+    },
+    {
+      "id": "tvlink",
+      "packageName": "com.tvlink",
+      "name": "Universal Android TV Remote",
+      "tagline": "Local remote control for Android TV & Fire TV",
+      "platform": "mobile",
+      "status": "published",
+      "region": "global",
+      "confidence": 5,
+      "requires": ["wifi"],
+      "icon": "tvlink/tvlink_icon.png",
+      "promoUrl": "",
+      "features": [
+        "Local mDNS auto-discovery & encrypted TLS pairing",
+        "D-pad, swipe-pad, keyboard sync & voice commands",
+        "App shortcuts, custom shortcuts & scheduled actions",
+        "Wake TV & Google Cast playback/volume sync"
+      ]
+    },
+    {
+      "id": "tvlink-adb-remote",
+      "packageName": "com.tvlink.adb.remote",
+      "name": "Android TV ADB Remote",
+      "tagline": "Ultra-responsive Network ADB remote for Android TV & Fire TV",
+      "platform": "mobile",
+      "status": "testing",
+      "region": "global",
+      "confidence": 4,
+      "requires": ["wifi"],
+      "icon": "",
+      "promoUrl": "",
+      "features": [
+        "Direct TCP connection (port 5555) with near-zero latency",
+        "Air mouse & trackpad via Bluetooth HID",
+        "Instant phone keyboard typing for TV search & passwords"
+      ]
+    },
+    {
+      "id": "omni",
+      "packageName": "ac.remote",
+      "name": "Omni Universal AC Remote",
+      "tagline": "100% ad-free offline infrared controller for 1,730+ air conditioners",
+      "platform": "mobile",
+      "status": "published",
+      "region": "global",
+      "confidence": 5,
+      "requires": ["ir"],
+      "icon": "omni/icon.png",
+      "promoUrl": "",
+      "features": [
+        "Supports 1,730+ AC models across major global brands",
+        "Zero cloud latency via built-in IR blaster",
+        "Discrete OEM controls (Turbo, Eco, Sleep, 3D Swing)",
+        "100% offline, zero ads & zero tracking"
+      ]
+    },
+    {
+      "id": "activaremote",
+      "packageName": "com.karyanest.activaremote",
+      "name": "Activa BLDC Fan Remote",
+      "tagline": "100% ad-free offline infrared controller for Activa BLDC fans",
+      "platform": "mobile",
+      "status": "published",
+      "region": "india",
+      "confidence": 4,
+      "requires": ["ir"],
+      "icon": "activaremote/icon.png",
+      "promoUrl": "",
+      "features": [
+        "Circular 6-speed radial wheel with central boost button",
+        "Silent notification shade remote control",
+        "Smart modes, light toggle, reverse & sleep timers",
+        "100% offline & zero ads forever"
+      ]
+    },
+    {
+      "id": "onetapcount",
+      "packageName": "com.karyanest.onetapcount",
+      "name": "One-Tap Counter",
+      "tagline": "Fast, 100% offline habit & activity tracker",
+      "platform": "mobile",
+      "status": "testing",
+      "region": "global",
+      "confidence": 3,
+      "requires": [],
+      "icon": "onetapcount/icon.png",
+      "promoUrl": "",
+      "features": [
+        "Instant 0ms one-tap logging with custom step sizes",
+        "Live stopwatch, goal streaks & time-frame statistics",
+        "JSON & CSV backup and export",
+        "100% offline, zero ads & zero tracking"
+      ]
+    },
+    {
+      "id": "navbar-fix",
+      "packageName": "",
+      "name": "Broken Navbar Fix",
+      "tagline": "Private navigation bar overlay for broken hardware buttons",
+      "platform": "mobile",
+      "status": "testing",
+      "region": "global",
+      "confidence": 2,
+      "requires": [],
+      "icon": "navbar-fix/navbar_icon.png",
+      "promoUrl": "",
+      "features": [
+        "Individual touch-pass floating button overlay",
+        "Back, Home, Recents, Torch, Volume & Smart Power controls",
+        "Zero internet permission, 100% offline & ad-free"
+      ]
+    },
+    {
+      "id": "arrow-untangle",
+      "packageName": "arrow.puzzle.untangle",
+      "name": "Arrow Untangle",
+      "tagline": "100% offline puzzle game",
+      "platform": "mobile",
+      "status": "testing",
+      "region": "global",
+      "confidence": 3,
+      "requires": [],
+      "icon": "arrow-untangle/icon.png",
+      "promoUrl": "",
+      "features": [
+        "Play 100% offline anytime",
+        "Zero ads & zero data collection"
+      ]
+    },
+    {
+      "id": "upitalking",
+      "packageName": "com.karyanest.upi.voice",
+      "name": "UPI Talking Machine",
+      "tagline": "Real-time payment voice confirmation soundbox",
+      "platform": "mobile",
+      "status": "published",
+      "region": "india",
+      "confidence": 3,
+      "requires": [],
+      "icon": "",
+      "promoUrl": "",
+      "features": [
+        "Real-time voice alerts in Hindi, Bengali, Assamese & English",
+        "Supports PhonePe, Paytm, Google Pay, BHIM & WhatsApp Pay",
+        "Daily ledger, fake alert detection & CSV export",
+        "100% on-device with zero hardware rental fee"
+      ]
+    },
+    {
+      "id": "netblocker",
+      "packageName": "",
+      "name": "Net Blocker",
+      "tagline": "Local on-device firewall to block app internet access",
+      "platform": "mobile",
+      "status": "testing",
+      "region": "global",
+      "confidence": 2,
+      "requires": [],
+      "icon": "",
+      "promoUrl": "",
+      "features": [
+        "On-device VPN loopback firewall with no remote routing",
+        "Separate Wi-Fi & mobile data rules per app",
+        "Blacklist/whitelist modes & notification quick controls",
+        "Zero traffic logging or personal data collection"
+      ]
+    },
+    {
+      "id": "homedelivery",
+      "packageName": "",
+      "name": "Home Delivery",
+      "tagline": "Local shopping & delivery connecting customers, shops & riders",
+      "platform": "mobile",
+      "status": "testing",
+      "region": "india",
+      "confidence": 2,
+      "requires": [],
+      "icon": "",
+      "promoUrl": "",
+      "features": [
+        "Connects local customers, neighborhood shops & riders",
+        "Live order tracking with QR/PIN delivery verification",
+        "In-app order chat & peer-to-peer voice calls"
+      ]
+    }
+  ]
+}

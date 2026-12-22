@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apps — Karya Nest</title>
+  <meta name="description" content="Explore offline-first apps and utilities by Karya Nest.">
+  <style>
+    /* avoid-ai-design-ignore: SD2 */
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f7;
+      --card-bg: #ffffff;
+      --text: #171717;
+      --text-secondary: #737373;
+      --border: #e5e5e5;
+      --btn-bg: #171717;
+      --btn-text: #ffffff;
+      --btn-hover: #333333;
+      --focus-ring: #171717;
+      --brand-green: #409f1e;
+    }
+
+    body.dark {
+      --bg: #0a0a0a;
+      --bg-subtle: #141414;
+      --card-bg: #141414;
+      --text: #ededed;
+      --text-secondary: #a3a3a3;
+      --border: #262626;
+      --btn-bg: #ededed;
+      --btn-text: #0a0a0a;
+      --btn-hover: #d4d4d4;
+      --focus-ring: #ededed;
+      --brand-green: #409f1e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--text-secondary);
+      color: var(--text);
+    }
+
+    .theme-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    body.dark .icon-sun { display: block; }
+    body.dark .icon-moon { display: none; }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+    }
+
+    .page-head {
+      margin-bottom: 32px;
+    }
+
+    .page-head h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .page-head p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 520px;
+    }
+
+    .filter-note {
+      margin-top: 12px;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    /* ── Hairline Product Directory (matches index.html) ── */
+    .app-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .app-card {
+      background: var(--card-bg);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .app-card:hover {
+      background: var(--bg-subtle);
+    }
+
+    .app-card:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+      background: var(--bg-subtle);
+      position: relative;
+      z-index: 2;
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .app-name {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .app-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .meta-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 7px;
+      line-height: 1.5;
+    }
+
+    .meta-tag.is-featured {
+      color: var(--brand-green);
+      border-color: var(--brand-green);
+    }
+
+    .meta-tag.is-published {
+      color: var(--text);
+    }
+
+    .meta-tag.is-testing {
+      color: var(--text-secondary);
+      border-style: dashed;
+    }
+
+    .app-promo-dot {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--brand-green);
+      white-space: nowrap;
+    }
+
+    .app-tagline {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .app-chevron {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .app-card:hover .app-chevron {
+      transform: translateX(3px);
+      color: var(--text);
+    }
+
+    .app-chevron svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    /* Keep odd trailing cell cleanly filled with matching surface */
+    .app-list-spacer {
+      background: var(--card-bg);
+    }
+
+    /* ── Detail View ── */
+    .detail-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 6px 10px 6px 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      margin-bottom: 28px;
+      transition: color 0.15s;
+    }
+
+    .detail-back:hover {
+      color: var(--text);
+    }
+
+    .detail-back svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .detail-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .detail-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-title h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .detail-tagline {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .detail-meta {
+      margin-top: 6px;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-section-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .feature-list li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* ── Right Column: QR + Play Badge ── */
+    .detail-install {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .qr-panel {
+      background: #ffffff;
+      color: #171717;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-box {
+      width: 224px;
+      height: 224px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .qr-caption {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #525252;
+    }
+
+    .qr-pkg {
+      font-size: 0.75rem;
+      color: #737373;
+      word-break: break-all;
+    }
+
+    /* Official-style Google Play badge: black on light theme, reversed light on dark theme */
+    .play-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #a6a6a6;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .play-badge:hover {
+      opacity: 0.88;
+    }
+
+    .play-badge:active {
+      transform: translateY(1px);
+    }
+
+    body.dark .play-badge {
+      background: #ffffff;
+      color: #111111;
+      border-color: #d4d4d4;
+    }
+
+    .play-badge svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .play-badge-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.08;
+      text-align: left;
+    }
+
+    .play-badge-sub {
+      font-size: 0.65rem;
+      font-weight: 500;
+    }
+
+    .play-badge-main {
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .btn-promo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-promo:hover {
+      border-color: var(--text-secondary);
+    }
+
+    .state-box {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .state-box h2 {
+      color: var(--text);
+      font-size: 1.125rem;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    footer a {
+      color: inherit;
+    }
+
+    @media (max-width: 820px) {
+      .app-list {
+        grid-template-columns: 1fr;
+      }
+      .app-list-spacer {
+        display: none;
+      }
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .detail-install {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        gap: 14px;
+      }
+      .play-badge {
+        order: 1;
+        min-height: 56px;
+        padding: 12px 20px;
+      }
+      .btn-promo {
+        order: 2;
+      }
+      .qr-panel {
+        order: 3;
+        width: 100%;
+        padding: 20px;
+      }
+      .qr-box {
+        width: 200px;
+        height: 200px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 24px 16px 56px;
+      }
+      .detail-back {
+        margin-bottom: 20px;
+      }
+      .app-card {
+        padding: 16px;
+        gap: 14px;
+      }
+      .detail-header {
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .detail-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 15px;
+      }
+      .detail-install {
+        max-width: 100%;
+      }
+      .qr-box {
+        width: 184px;
+        height: 184px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="#top" class="brand" id="brand-link">
+        <svg class="brand-logo" viewBox="-4.5 -4.0 998.5 775.0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M934.1 559.6 C942.5 557.3 947.4 554.7 953.4 549.5 C960.1 543.7 965.7 535.0 968.0 526.5 C970.1 518.7 969.8 507.9 967.2 500.2 C964.9 493.1 961.3 487.3 956.0 482.0 C948.4 474.4 939.6 470.0 929.2 468.5 C918.6 467.0 70.7 467.5 60.8 469.1 C41.1 472.1 26.1 486.0 21.4 505.5 C21.1 507.1 20.8 511.2 20.8 515.2 C20.8 521.0 21.0 522.9 21.9 526.2 C27.0 543.9 40.2 556.2 58.0 560.0 C62.1 560.9 79.3 560.9 496.2 560.8 L930.2 560.8 L934.1 559.6 Z M592.8 459.5 C625.8 458.6 649.5 456.4 671.5 452.3 C695.9 447.7 716.0 441.9 740.5 432.3 C753.6 427.1 774.3 417.0 789.5 408.4 C794.5 405.5 797.1 403.9 805.2 399.0 C820.8 389.5 841.3 374.3 859.5 358.6 C868.7 350.7 893.4 326.0 901.6 316.5 C924.6 289.8 942.7 263.0 947.8 248.2 C950.5 240.1 951.0 227.2 948.8 218.9 C947.6 214.6 944.4 207.5 941.8 203.6 C937.6 197.3 930.2 190.7 923.5 187.3 C917.9 184.4 908.1 182.0 902.1 182.0 C892.5 182.0 881.0 185.6 872.8 191.1 C865.4 196.2 862.7 199.0 848.0 218.0 C829.5 241.8 818.2 254.7 802.9 269.8 C790.6 281.9 784.0 287.8 771.5 297.8 C757.9 308.8 736.6 323.1 721.8 331.2 C719.8 332.3 717.5 333.6 716.5 334.2 C714.1 335.5 699.9 342.6 695.7 344.5 C688.0 348.1 677.0 352.5 667.0 356.1 C645.6 363.7 615.5 370.2 591.5 372.5 C564.3 375.0 537.8 374.2 513.1 370.0 C473.5 363.2 443.1 352.2 407.0 331.4 C356.2 302.3 311.8 260.2 274.9 206.2 C266.7 194.2 257.6 187.7 243.8 183.9 C240.5 183.0 238.4 182.8 232.2 182.8 C224.5 182.8 222.5 183.1 215.2 185.6 C192.8 193.3 179.1 217.1 183.2 241.1 C184.4 247.9 186.5 253.2 192.4 264.5 C200.8 280.4 211.4 295.5 227.4 314.2 C259.4 351.7 296.2 382.6 338.9 407.7 C342.0 409.5 344.6 411.0 344.7 411.0 C344.8 411.0 346.8 412.1 349.1 413.4 C356.4 417.6 371.8 425.0 383.5 430.0 C396.7 435.6 406.6 439.1 422.0 443.9 C432.9 447.3 452.1 451.7 466.2 454.0 C497.4 459.1 539.4 460.9 592.8 459.5 Z M591.4 334.3 C636.1 330.7 674.8 317.7 709.7 294.4 C740.2 274.0 766.0 245.5 782.5 213.9 C792.8 194.1 798.7 176.6 802.0 156.0 C805.0 137.0 808.4 127.0 815.1 117.0 C821.5 107.6 832.5 98.7 856.2 83.9 C865.8 77.9 867.8 76.5 867.9 75.4 C868.0 74.7 867.7 73.9 867.3 73.6 C866.0 72.5 836.4 68.1 821.2 66.8 C815.8 66.3 815.8 66.3 813.2 62.4 C809.9 57.3 803.4 49.4 799.0 45.0 C786.0 32.0 769.0 24.4 750.1 22.9 C725.8 21.1 696.6 30.4 674.2 47.0 C667.3 52.2 664.6 54.9 646.3 74.5 C613.3 109.6 596.0 125.2 572.4 141.1 C560.6 149.0 540.8 160.1 531.8 163.9 C530.4 164.4 526.7 166.0 523.5 167.4 C515.4 170.9 498.3 176.5 487.7 179.2 C464.3 185.1 446.3 187.1 418.8 187.2 C390.2 187.2 368.1 184.7 334.8 177.7 C322.7 175.2 322.0 175.2 322.0 177.8 C322.0 179.5 331.6 194.8 341.2 208.5 C357.5 231.5 382.4 257.9 404.8 275.8 C424.4 291.5 445.1 304.0 468.8 314.4 C493.5 325.3 522.7 332.4 550.2 334.4 C560.0 335.1 581.5 335.0 591.4 334.3 Z" fill="currentColor" />
+          <circle cx="748.6" cy="85.6" r="19.8" fill="var(--bg, #ffffff)" />
+          <path d="M307.5 746.0 C360.0 740.5 403.4 718.2 435.5 680.0 C444.6 669.3 454.1 653.9 460.3 639.9 C461.8 636.5 463.4 633.1 463.7 632.2 C464.3 630.9 465.8 626.9 468.3 619.8 C471.5 610.2 475.0 595.0 476.3 584.9 C477.5 574.2 477.5 574.6 476.7 573.9 C475.6 573.0 450.7 572.7 441.3 573.5 C428.3 574.5 419.0 576.0 408.0 578.6 C385.7 583.9 360.8 595.3 343.0 608.5 C329.6 618.5 315.6 632.3 304.7 646.2 C288.5 667.1 273.6 694.9 265.3 719.6 C261.9 729.9 258.6 743.2 259.1 744.7 C259.5 745.5 262.8 746.0 273.8 746.5 C282.5 747.0 300.6 746.7 307.5 746.0 Z M273.4 454.3 C274.6 453.1 272.0 443.4 266.9 429.5 C264.8 423.8 259.3 411.9 256.6 407.2 C249.6 395.2 245.7 389.9 237.2 381.1 C228.7 372.2 217.0 363.6 207.2 359.0 C188.2 350.2 171.7 346.1 148.8 344.5 C139.6 343.8 123.1 344.2 122.3 345.0 C120.6 346.7 128.6 369.7 136.0 384.2 C147.3 406.5 160.4 421.8 178.6 434.1 C183.5 437.5 199.0 445.0 205.5 447.3 C216.8 451.2 231.9 454.2 244.5 455.0 C253.4 455.6 272.6 455.1 273.4 454.3 Z" fill="#409F1E" />
+        </svg>
+        <span>Karya Nest</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app-root">
+    <div class="state-box">
+      <h2>Loading apps…</h2>
+      <p>Reading catalog from <code>data/apps.json</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Karya Nest &middot; <a href="mailto:Karyanest@gmail.com">Karyanest@gmail.com</a></span>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       Minimal Offline QR Code Generator (ISO/IEC 18004, Byte Mode, ECC Level M)
+       Supports Versions 1–10 (up to 213 bytes). Zero external dependencies.
+       ========================================================================= */
+    const OfflineQR = (function () {
+      const EXP = new Array(512);
+      const LOG = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGenPoly(degree) {
+        let poly = [1];
+        for (let i = 0; i < degree; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const root = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], root);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const buf = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = buf[i];
+          if (coef !== 0) {
+            for (let j = 1; j < gen.length; j++) {
+              buf[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return buf.slice(data.length);
+      }
+
+      // Version table for ECC Level M: [totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data, alignCenters]
+      const VERSIONS_M = [
+        null,
+        [26, 10, 1, 16, 0, 0, []],
+        [44, 16, 1, 28, 0, 0, [6, 18]],
+        [70, 26, 1, 44, 0, 0, [6, 22]],
+        [100, 18, 2, 32, 0, 0, [6, 26]],
+        [134, 24, 2, 43, 0, 0, [6, 30]],
+        [172, 16, 4, 27, 0, 0, [6, 34]],
+        [196, 18, 4, 31, 0, 0, [6, 22, 38]],
+        [242, 22, 2, 38, 2, 39, [6, 24, 42]],
+        [292, 22, 3, 36, 2, 37, [6, 26, 46]],
+        [346, 26, 4, 43, 1, 44, [6, 28, 50]]
+      ];
+
+      function toUTF8Bytes(str) {
+        if (typeof TextEncoder !== "undefined") {
+          return Array.from(new TextEncoder().encode(str));
+        }
+        const out = [];
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          if (c < 0x80) out.push(c);
+          else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+          else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+        }
+        return out;
+      }
+
+      function bchFormatInfo(mask) {
+        // ECC Level M indicator = 00
+        const data = (0b00 << 3) | mask;
+        let rem = data << 10;
+        const poly = 0x537;
+        for (let i = 14; i >= 10; i--) {
+          if ((rem >>> i) & 1) rem ^= poly << (i - 10);
+        }
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+
+      function bchVersionInfo(version) {
+        let rem = version << 12;
+        const poly = 0x1f25;
+        for (let i = 17; i >= 12; i--) {
+          if ((rem >>> i) & 1) rem ^= poly << (i - 12);
+        }
+        return (version << 12) | rem;
+      }
+
+      function pickVersion(byteLen) {
+        for (let v = 1; v < VERSIONS_M.length; v++) {
+          const spec = VERSIONS_M[v];
+          const dataCap = spec[2] * spec[3] + spec[4] * spec[5];
+          const countBits = v <= 9 ? 8 : 16;
+          if (4 + countBits + byteLen * 8 <= dataCap * 8) return v;
+        }
+        throw new Error("URL too long for QR version 1-10");
+      }
+
+      function encodeCodewords(bytes, version) {
+        const spec = VERSIONS_M[version];
+        const ecPerBlock = spec[1];
+        const g1Blocks = spec[2], g1Data = spec[3];
+        const g2Blocks = spec[4], g2Data = spec[5];
+        const totalData = g1Blocks * g1Data + g2Blocks * g2Data;
+
+        const bits = [];
+        function pushBits(val, len) {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        }
+        pushBits(0b0100, 4); // Byte mode
+        pushBits(bytes.length, version <= 9 ? 8 : 16);
+        for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+        // Terminator
+        const maxBits = totalData * 8;
+        const term = Math.min(4, maxBits - bits.length);
+        for (let i = 0; i < term; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataCW.push(b);
+        }
+        const pads = [0xec, 0x11];
+        let pi = 0;
+        while (dataCW.length < totalData) {
+          dataCW.push(pads[pi & 1]);
+          pi++;
+        }
+
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (let i = 0; i < g1Blocks; i++) {
+          const blk = dataCW.slice(offset, offset + g1Data);
+          offset += g1Data;
+          dataBlocks.push(blk);
+          ecBlocks.push(rsEncode(blk, ecPerBlock));
+        }
+        for (let i = 0; i < g2Blocks; i++) {
+          const blk = dataCW.slice(offset, offset + g2Data);
+          offset += g2Data;
+          dataBlocks.push(blk);
+          ecBlocks.push(rsEncode(blk, ecPerBlock));
+        }
+
+        const interleaved = [];
+        const maxDataLen = Math.max(g1Data, g2Data);
+        for (let i = 0; i < maxDataLen; i++) {
+          for (let b = 0; b < dataBlocks.length; b++) {
+            if (i < dataBlocks[b].length) interleaved.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < ecBlocks.length; b++) {
+            interleaved.push(ecBlocks[b][i]);
+          }
+        }
+        return interleaved;
+      }
+
+      function maskBit(mask, r, c) {
+        switch (mask) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+        }
+        return false;
+      }
+
+      function buildMatrix(codewords, version, mask) {
+        const size = version * 4 + 17;
+        const grid = Array.from({ length: size }, () => new Array(size).fill(false));
+        const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        function setFunc(r, c, val) {
+          if (r < 0 || r >= size || c < 0 || c >= size) return;
+          grid[r][c] = val;
+          isFunc[r][c] = true;
+        }
+
+        function drawFinder(top, left) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = top + dr, c = left + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              const inSquare = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inSquare && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              );
+              setFunc(r, c, dark);
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        // Alignment patterns
+        const align = VERSIONS_M[version][6];
+        for (let i = 0; i < align.length; i++) {
+          for (let j = 0; j < align.length; j++) {
+            const cr = align[i], cc = align[j];
+            if ((cr === 6 && cc === 6) || (cr === 6 && cc === size - 7) || (cr === size - 7 && cc === 6)) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dist = Math.max(Math.abs(dr), Math.abs(dc));
+                setFunc(cr + dr, cc + dc, dist !== 1);
+              }
+            }
+          }
+        }
+
+        // Reserve format info + dark module
+        for (let i = 0; i < 9; i++) {
+          if (!isFunc[8][i]) setFunc(8, i, false);
+          if (!isFunc[i][8]) setFunc(i, 8, false);
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, false);
+          if (i < 7) setFunc(size - 1 - i, 8, false);
+        }
+        setFunc(size - 8, 8, true);
+
+        // Version info (v >= 7)
+        if (version >= 7) {
+          const vInfo = bchVersionInfo(version);
+          for (let i = 0; i < 18; i++) {
+            const bit = ((vInfo >>> i) & 1) === 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setFunc(r, c, bit);
+            setFunc(c, r, bit);
+          }
+        }
+
+        // Data placement (zig-zag)
+        let bitIdx = 0;
+        const totalBits = codewords.length * 8;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? size - 1 - step : step;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (isFunc[r][c]) continue;
+              let dark = false;
+              if (bitIdx < totalBits) {
+                dark = ((codewords[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1) === 1;
+                bitIdx++;
+              }
+              if (maskBit(mask, r, c)) dark = !dark;
+              grid[r][c] = dark;
+            }
+          }
+          upward = !upward;
+        }
+
+        // Format info bits (ISO/IEC 18004: bit 14 is MSB, bit 0 is LSB)
+        const fmt = bchFormatInfo(mask);
+        // Copy 1: top-left (around finder pattern)
+        for (let i = 0; i <= 5; i++) setFunc(8, i, ((fmt >>> (14 - i)) & 1) === 1);
+        setFunc(8, 7, ((fmt >>> 8) & 1) === 1);
+        setFunc(8, 8, ((fmt >>> 7) & 1) === 1);
+        setFunc(7, 8, ((fmt >>> 6) & 1) === 1);
+        for (let i = 0; i <= 5; i++) setFunc(5 - i, 8, ((fmt >>> (5 - i)) & 1) === 1);
+
+        // Copy 2: bottom-left (bits 14..8, rows size-1..size-7) + top-right (bits 7..0, cols size-8..size-1)
+        for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, ((fmt >>> (14 - i)) & 1) === 1);
+        for (let i = 0; i < 8; i++) setFunc(8, size - 8 + i, ((fmt >>> (7 - i)) & 1) === 1);
+
+        return grid;
+      }
+
+      function scorePenalty(grid) {
+        const size = grid.length;
+        let score = 0;
+        // Rule 1: runs of same color >= 5
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c < size; c++) {
+            if (grid[r][c] === grid[r][c - 1]) run++;
+            else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+          }
+          if (run >= 5) score += 3 + (run - 5);
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (grid[r][c] === grid[r - 1][c]) run++;
+            else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+          }
+          if (run >= 5) score += 3 + (run - 5);
+        }
+        // Rule 2: 2x2 blocks
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v = grid[r][c];
+            if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) score += 3;
+          }
+        }
+        // Rule 3: finder-like patterns (1:1:3:1:1 with 4 light modules on either side)
+        const p1 = [true, false, true, true, true, false, true, false, false, false, false];
+        const p2 = [false, false, false, false, true, false, true, true, true, false, true];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c <= size - 11; c++) {
+            let m1 = true, m2 = true;
+            for (let k = 0; k < 11; k++) {
+              if (grid[r][c + k] !== p1[k]) m1 = false;
+              if (grid[r][c + k] !== p2[k]) m2 = false;
+              if (!m1 && !m2) break;
+            }
+            if (m1 || m2) score += 40;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          for (let r = 0; r <= size - 11; r++) {
+            let m1 = true, m2 = true;
+            for (let k = 0; k < 11; k++) {
+              if (grid[r + k][c] !== p1[k]) m1 = false;
+              if (grid[r + k][c] !== p2[k]) m2 = false;
+              if (!m1 && !m2) break;
+            }
+            if (m1 || m2) score += 40;
+          }
+        }
+        // Rule 4: balance
+        let darkCount = 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) if (grid[r][c]) darkCount++;
+        }
+        const pct = (darkCount * 100) / (size * size);
+        score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+        return score;
+      }
+
+      function generateMatrix(text) {
+        const bytes = toUTF8Bytes(text);
+        const version = pickVersion(bytes.length);
+        const codewords = encodeCodewords(bytes, version);
+        let best = null;
+        let bestScore = Infinity;
+        for (let mask = 0; mask < 8; mask++) {
+          const m = buildMatrix(codewords, version, mask);
+          const s = scorePenalty(m);
+          if (s < bestScore) {
+            bestScore = s;
+            best = m;
+          }
+        }
+        return best;
+      }
+
+      function toSVG(text, quietZone) {
+        const q = typeof quietZone === "number" ? quietZone : 4;
+        const matrix = generateMatrix(text);
+        const n = matrix.length;
+        const total = n + q * 2;
+        const parts = [];
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (matrix[r][c]) parts.push(`M${c + q},${r + q}h1v1h-1z`);
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" role="img" aria-label="QR Code"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${parts.join("")}" fill="#000000"/></svg>`;
+      }
+
+      return { generateMatrix, toSVG };
+    })();
+
+    /* =========================================================================
+       App Catalog Viewer (Grid + Detail Hash Router + Capability Filtering)
+       ========================================================================= */
+    (function () {
+      const root = document.getElementById("app-root");
+      const params = new URLSearchParams(window.location.search);
+
+      // Theme handling (?theme=dark|light overrides localStorage)
+      const themeToggle = document.getElementById("theme-toggle");
+      const forcedTheme = params.get("theme");
+      if (forcedTheme === "dark") {
+        document.body.classList.add("dark");
+      } else if (forcedTheme === "light") {
+        document.body.classList.remove("dark");
+      } else if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+      }
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+      });
+
+      // Parse URL filter params
+      const capsParam = params.get("caps");
+      const supportedCaps = capsParam !== null
+        ? new Set(capsParam.split(",").map(s => s.trim().toLowerCase()).filter(Boolean))
+        : null;
+
+      const excludeParam = params.get("exclude");
+      const excluded = new Set(
+        excludeParam ? excludeParam.split(",").map(s => s.trim().toLowerCase()).filter(Boolean) : []
+      );
+
+      const platformFilter = params.get("platform") ? params.get("platform").trim().toLowerCase() : null;
+      const statusFilter = params.get("status") ? params.get("status").trim().toLowerCase() : null;
+      const regionFilter = params.get("region") ? params.get("region").trim().toLowerCase() : null;
+      const minConfParam = params.get("minConfidence");
+      const minConfidence = minConfParam !== null && !Number.isNaN(Number(minConfParam)) ? Number(minConfParam) : null;
+
+      function statusLabel(status) {
+        return String(status || "").toLowerCase() === "published" ? "Published" : "Testing";
+      }
+
+      function regionLabel(region) {
+        return String(region || "").toLowerCase() === "india" ? "India" : "Global";
+      }
+
+      const REQ_LABELS = {
+        ir: "IR Blaster",
+        hid: "Bluetooth HID",
+        wifi: "Wi-Fi",
+        bluetooth: "Bluetooth"
+      };
+
+      let allApps = [];
+      let visibleApps = [];
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function playStoreUrl(pkg) {
+        return `https://play.google.com/store/apps/details?id=${encodeURIComponent(pkg)}`;
+      }
+
+      function initials(name) {
+        const words = String(name || "?").trim().split(/\s+/);
+        return (words[0]?.[0] || "") + (words[1]?.[0] || "");
+      }
+
+      function iconMarkup(app, className) {
+        if (app.icon) {
+          return `<div class="${className}"><img src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)}" loading="lazy"></div>`;
+        }
+        return `<div class="${className}" aria-hidden="true">${escapeHtml(initials(app.name).toUpperCase())}</div>`;
+      }
+
+      function filterApps(apps) {
+        return apps
+          .filter(app => {
+            const id = (app.id || "").toLowerCase();
+            const pkg = (app.packageName || "").toLowerCase();
+            if (excluded.has(id) || (pkg && excluded.has(pkg))) return false;
+            if (platformFilter && (app.platform || "").toLowerCase() !== platformFilter) return false;
+            if (statusFilter && (app.status || "testing").toLowerCase() !== statusFilter) return false;
+            if (regionFilter && (app.region || "global").toLowerCase() !== regionFilter) return false;
+            if (minConfidence !== null && Number(app.confidence || 0) < minConfidence) return false;
+            if (supportedCaps !== null) {
+              const reqs = Array.isArray(app.requires) ? app.requires : [];
+              const ok = reqs.every(r => supportedCaps.has(String(r).toLowerCase()));
+              if (!ok) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => Number(b.confidence || 0) - Number(a.confidence || 0));
+      }
+
+      function getSelectedAppId() {
+        const hash = window.location.hash || "";
+        const m = hash.match(/app=([^&]+)/);
+        if (m) return decodeURIComponent(m[1]);
+        const qp = params.get("app");
+        return qp ? qp.trim() : null;
+      }
+
+      function renderGrid() {
+        document.title = "Apps — Karya Nest";
+        const notes = [];
+        if (platformFilter) notes.push(platformFilter === "tv" ? "Android TV" : "Android");
+        if (statusFilter) notes.push(statusLabel(statusFilter));
+        if (regionFilter) notes.push(regionLabel(regionFilter));
+        if (supportedCaps !== null && supportedCaps.size) {
+          notes.push(`Filtered for ${Array.from(supportedCaps).map(c => REQ_LABELS[c] || c).join(", ")}`);
+        }
+
+        if (!visibleApps.length) {
+          root.innerHTML = `
+            <div class="state-box">
+              <h2>No matching apps</h2>
+              <p>Try removing the URL filters to view all apps.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const cards = visibleApps.map(app => {
+          const st = (app.status || "testing").toLowerCase() === "published" ? "published" : "testing";
+          const rg = regionLabel(app.region);
+          const featuredTag = Number(app.confidence || 0) >= 5 ? `<span class="meta-tag is-featured">Featured</span>` : "";
+          const promoNote = app.promoUrl ? `<span class="app-promo-dot">Promo</span>` : "";
+          return `
+            <a class="app-card" href="#app=${encodeURIComponent(app.id)}" data-app-id="${escapeHtml(app.id)}">
+              ${iconMarkup(app, "app-icon")}
+              <div class="app-body">
+                <div class="app-title-line">
+                  <span class="app-name">${escapeHtml(app.name)}</span>
+                  ${promoNote}
+                </div>
+                <div class="app-tagline">${escapeHtml(app.tagline)}</div>
+                <div class="app-meta-tags">
+                  ${featuredTag}
+                  <span class="meta-tag is-${st}">${statusLabel(st)}</span>
+                  <span class="meta-tag">${rg}</span>
+                </div>
+              </div>
+              <span class="app-chevron" aria-hidden="true">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          `;
+        }).join("");
+
+        const spacer = visibleApps.length % 2 === 1 ? `<div class="app-list-spacer" aria-hidden="true"></div>` : "";
+
+        root.innerHTML = `
+          <section class="page-head">
+            <h1>Apps</h1>
+            <p>Offline-first utilities and games for Android and TV.</p>
+            ${notes.length ? `<div class="filter-note">${escapeHtml(notes.join(" · "))}</div>` : ""}
+          </section>
+          <section class="app-list" aria-label="Apps">
+            ${cards}${spacer}
+          </section>
+        `;
+      }
+
+      function renderDetail(appId) {
+        const app = allApps.find(a => a.id === appId || (a.packageName && a.packageName === appId));
+        if (!app) {
+          renderGrid();
+          return;
+        }
+
+        document.title = `${app.name} — Karya Nest`;
+        const hasPkg = Boolean(app.packageName && app.packageName.trim());
+        const storeUrl = hasPkg ? playStoreUrl(app.packageName.trim()) : "";
+        const reqList = Array.isArray(app.requires) ? app.requires : [];
+        const st = (app.status || "testing").toLowerCase() === "published" ? "published" : "testing";
+        const metaParts = [
+          app.platform === "tv" ? "Android TV" : "Android",
+          statusLabel(st),
+          regionLabel(app.region)
+        ];
+        if (reqList.length) {
+          metaParts.push("Requires " + reqList.map(r => REQ_LABELS[r] || r).join(", "));
+        }
+        const features = Array.isArray(app.features) && app.features.length
+          ? app.features.map(f => `<li>${escapeHtml(f)}</li>`).join("")
+          : `<li>${escapeHtml(app.tagline)}</li>`;
+
+        const playIconSvg = `<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M3.18 2.42c-.22.23-.35.59-.35 1.05v17.06c0 .46.13.82.35 1.05l.06.05 9.56-9.56v-.23L3.24 2.37l-.06.05z"/>
+          <path fill="#34A853" d="M15.98 15.27l-3.18-3.19v-.23l3.18-3.19.07.04 3.77 2.14c1.08.61 1.08 1.61 0 2.22l-3.77 2.14-.07.07z"/>
+          <path fill="#FBBC04" d="M16.05 15.2L12.8 11.95 3.18 21.58c.35.38.94.42 1.6.05l11.27-6.43z"/>
+          <path fill="#EA4335" d="M16.05 8.7L4.78 2.27c-.66-.37-1.25-.33-1.6.05l9.62 9.63 3.25-3.25z"/>
+        </svg>`;
+
+        let qrHtml = "";
+        if (hasPkg) {
+          try {
+            const svg = OfflineQR.toSVG(storeUrl, 4);
+            qrHtml = `
+              <div class="qr-panel" aria-label="Download QR code">
+                <div class="qr-box">${svg}</div>
+                <div class="qr-caption">Scan to install</div>
+                <div class="qr-pkg">${escapeHtml(app.packageName)}</div>
+              </div>
+            `;
+          } catch (err) {
+            qrHtml = `<div class="qr-panel"><div class="qr-caption">QR unavailable</div><div class="qr-pkg">${escapeHtml(err.message)}</div></div>`;
+          }
+        } else {
+          qrHtml = `
+            <div class="qr-panel">
+              <div class="qr-caption">Coming soon on Google Play</div>
+            </div>
+          `;
+        }
+
+        const promoBtn = app.promoUrl
+          ? `<a href="${escapeHtml(app.promoUrl)}" target="_blank" rel="noopener" class="btn-promo">View promo</a>`
+          : "";
+
+        const downloadBtn = hasPkg
+          ? `<a href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener" class="play-badge" aria-label="Get it on Google Play">
+              ${playIconSvg}
+              <span class="play-badge-text">
+                <span class="play-badge-sub">GET IT ON</span>
+                <span class="play-badge-main">Google Play</span>
+              </span>
+            </a>`
+          : "";
+
+        root.innerHTML = `
+          <button type="button" class="detail-back" id="back-btn">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>All apps</span>
+          </button>
+          <article class="detail-layout">
+            <div>
+              <div class="detail-header">
+                ${iconMarkup(app, "detail-icon")}
+                <div class="detail-title">
+                  <h1>${escapeHtml(app.name)}</h1>
+                  <div class="detail-tagline">${escapeHtml(app.tagline)}</div>
+                  <div class="detail-meta">${escapeHtml(metaParts.join(" · "))}</div>
+                </div>
+              </div>
+
+              <div class="detail-section-label">Features</div>
+              <ul class="feature-list">${features}</ul>
+            </div>
+
+            <aside class="detail-install" aria-label="Install">
+              ${qrHtml}
+              ${downloadBtn}
+              ${promoBtn}
+            </aside>
+          </article>
+        `;
+
+        const backBtn = document.getElementById("back-btn");
+        if (backBtn) {
+          backBtn.addEventListener("click", () => {
+            window.location.hash = "";
+            if (!window.location.hash) renderGrid();
+          });
+          if (window.innerWidth > 820) {
+            backBtn.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function renderRoute() {
+        const appId = getSelectedAppId();
+        if (appId) {
+          renderDetail(appId);
+        } else {
+          renderGrid();
+        }
+        window.scrollTo(0, 0);
+      }
+
+      window.addEventListener("hashchange", renderRoute);
+      document.addEventListener("keydown", e => {
+        if ((e.key === "Escape" || e.key === "Backspace") && getSelectedAppId()) {
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (tag !== "INPUT" && tag !== "TEXTAREA") {
+            e.preventDefault();
+            window.location.hash = "";
+            renderGrid();
+          }
+        }
+      });
+
+      document.getElementById("brand-link").addEventListener("click", e => {
+        e.preventDefault();
+        window.location.hash = "";
+        renderGrid();
+      });
+
+      async function loadCatalog() {
+        // Supports optional inlined window.__APPS_DATA__ for raw file:// offline bundles
+        if (window.__APPS_DATA__ && Array.isArray(window.__APPS_DATA__.apps)) {
+          return window.__APPS_DATA__;
+        }
+        const res = await fetch("./data/apps.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      }
+
+      loadCatalog()
+        .then(data => {
+          allApps = Array.isArray(data.apps) ? data.apps : [];
+          visibleApps = filterApps(allApps);
+          renderRoute();
+        })
+        .catch(err => {
+          root.innerHTML = `
+            <div class="state-box">
+              <h2>Could not load <code>data/apps.json</code></h2>
+              <p>${escapeHtml(err.message)}. Serve this folder over HTTP/HTTPS (GitHub Pages or Android <code>WebViewAssetLoader</code>), or inline <code>window.__APPS_DATA__</code> for raw <code>file://</code> offline viewing.</p>
+            </div>
+          `;
+        });
+    })();
+  </script>
+</body>
+</html>
