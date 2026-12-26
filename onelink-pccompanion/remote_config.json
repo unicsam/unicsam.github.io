@@ -1,5 +1,5 @@
 {
-  "update_url": "market://details?id=com.onelink.onelink_pccompanion",
+  "update_url": "market://details?id=com.onelink.pctrackpad",
   "forced_update": {
     "min_version_name": "1.0.1",
     "force_all": false,
