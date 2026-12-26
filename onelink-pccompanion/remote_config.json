@@ -1,0 +1,19 @@
+{
+  "update_url": "market://details?id=com.onelink.onelink_pccompanion",
+  "forced_update": {
+    "min_version_name": "1.0.1",
+    "force_all": false,
+    "title": "Update Required",
+    "message": "A new major version of OneLink PC Companion is available. Please update to continue."
+  },
+  "blocked_update": {
+    "versions": [],
+    "title": "Version Blocked",
+    "message": "This version has a critical issue. Please update to continue."
+  },
+  "soft_update": {
+    "recommended_version_name": "1.0.33",
+    "title": "New Update Available",
+    "message": "A newer build with improvements and fixes is ready."
+  }
+}
