@@ -192,8 +192,8 @@
 
     <h2>3. Android Permissions Explained</h2>
     <ul>
-      <li><strong>Bluetooth (<code>BLUETOOTH</code>, <code>BLUETOOTH_ADMIN</code>, <code>BLUETOOTH_CONNECT</code>, <code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_ADVERTISE</code>):</strong> Required to discover nearby PCs, pair devices, and send native Bluetooth HID mouse, keyboard, and gamepad reports without PC software.</li>
-      <li><strong>Location (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Required by older Android versions (Android 11 and below) solely for Bluetooth device discovery. We do not collect, store, or transmit your physical location.</li>
+      <li><strong>Bluetooth (<code>BLUETOOTH</code>, <code>BLUETOOTH_ADMIN</code>, <code>BLUETOOTH_CONNECT</code>, <code>BLUETOOTH_SCAN</code> with <code>neverForLocation</code>, <code>BLUETOOTH_ADVERTISE</code>):</strong> Used on Android 12+ devices with Bluetooth HID profile support to discover nearby PCs, pair devices, and send native Bluetooth HID mouse, keyboard, and gamepad reports without PC software. On Android 11 and below (or devices without Bluetooth HID), Bluetooth is skipped and the app uses the Wi-Fi Companion instead.</li>
+      <li><strong>No Location Permission:</strong> OneLink PC Companion does <strong>not</strong> request, access, collect, or transmit your device's location on any Android version.</li>
       <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Used for direct local Wi-Fi communication with your PC running the optional OneLink Windows Companion (discovery, input, file explorer, app launcher, task manager, remote screen &amp; audio), and to check our static update configuration file (<code>remote_config.json</code>) hosted on GitHub Pages.</li>
       <li><strong>Vibrate (<code>VIBRATE</code>):</strong> Provides optional tactile feedback for trackpad taps, buttons, and gamepad controls.</li>
     </ul>
