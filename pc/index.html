@@ -3,42 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OneLink PC Companion for Windows — Karya Nest</title>
-  <meta name="description" content="Download the lightweight 1.06 MB OneLink Windows Companion for local Wi-Fi trackpad, keyboard, remote screen, PC audio, file explorer, and Xbox 360 gamepad.">
+  <title>OneLink for Windows — Karya Nest</title>
+  <meta name="description" content="Download OneLink for Windows to control your PC from your phone.">
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
-      --bg-subtle: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --border: #e2e8f0;
-      --btn-bg: #0f172a;
+      --text: #111827;
+      --muted: #6b7280;
+      --faint: #9ca3af;
+      --line: #f1f5f9;
+      --btn-bg: #111827;
       --btn-text: #ffffff;
-      --btn-hover: #1e293b;
+      --btn-hover: #27272a;
       --accent: #2563eb;
-      --warn-bg: #f8fafc;
-      --warn-border: #cbd5e1;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     body.dark {
-      --bg: #0b0f17;
-      --bg-subtle: #111827;
-      --card: #121826;
-      --text: #f8fafc;
-      --text-secondary: #94a3b8;
-      --border: #1f293d;
-      --btn-bg: #f8fafc;
-      --btn-text: #0b0f17;
-      --btn-hover: #e2e8f0;
+      --bg: #0b0d12;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --faint: #6b7280;
+      --line: #1f2430;
+      --btn-bg: #f9fafb;
+      --btn-text: #0b0d12;
+      --btn-hover: #e5e7eb;
       --accent: #60a5fa;
-      --warn-bg: #111827;
-      --warn-border: #2b3648;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +42,8 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
       -webkit-font-smoothing: antialiased;
       transition: background 0.2s, color 0.2s;
     }
@@ -57,384 +52,287 @@
     a:hover { text-decoration: underline; }
 
     header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      max-width: 760px;
+      max-width: 720px;
+      width: 100%;
       margin: 0 auto;
-      padding: 0 24px;
-      height: 56px;
+      padding: 24px 24px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .nav-brand {
+    .brand {
       color: var(--text);
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 600;
+      font-size: 0.92rem;
       letter-spacing: -0.01em;
     }
-    .nav-brand:hover { text-decoration: none; }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .nav-link {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-    .nav-link:hover { color: var(--text); text-decoration: none; }
+    .brand:hover { text-decoration: none; }
 
     .theme-btn {
       background: none;
-      border: 1px solid var(--border);
-      width: 32px; height: 32px;
-      border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      color: var(--text-secondary);
+      color: var(--muted);
     }
-    .theme-btn svg { width: 16px; height: 16px; }
+    .theme-btn:hover { color: var(--text); }
+    .theme-btn svg { width: 17px; height: 17px; }
     .icon-sun { display: none; }
     body.dark .icon-sun { display: block; }
     body.dark .icon-moon { display: none; }
 
     main {
-      max-width: 720px;
+      flex: 1;
+      max-width: 520px;
+      width: 100%;
       margin: 0 auto;
-      padding: 104px 24px 72px;
-    }
-
-    .hero {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 24px;
+      padding: 88px 24px 64px;
+      text-align: center;
     }
 
     .app-icon {
-      width: 76px;
-      height: 76px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    body.dark .app-icon {
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
     }
 
     h1 {
-      font-size: 1.9rem;
-      font-weight: 800;
+      font-size: 2.15rem;
+      font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.15;
     }
 
-    .subtitle {
-      margin-top: 6px;
-      font-size: 0.96rem;
-      color: var(--text-secondary);
-    }
-
-    .download-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 24px;
-      margin-bottom: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .dl-meta {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
+    .tagline {
+      margin-top: 10px;
+      font-size: 1.05rem;
+      color: var(--muted);
       line-height: 1.5;
     }
-    .dl-meta strong { color: var(--text); font-weight: 600; }
 
-    .btn-primary {
+    .cta {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
+      margin-top: 32px;
       background: var(--btn-bg);
       color: var(--btn-text);
+      font-size: 0.98rem;
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 11px 20px;
-      border-radius: 9px;
+      padding: 14px 30px;
+      border-radius: 12px;
       text-decoration: none;
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.1s;
     }
-    .btn-primary:hover {
+    .cta:hover {
       background: var(--btn-hover);
       text-decoration: none;
     }
+    .cta:active { transform: translateY(1px); }
+    .cta svg { width: 18px; height: 18px; }
 
-    .btn-primary svg { width: 17px; height: 17px; }
-
-    .store-note {
+    .meta {
+      margin-top: 14px;
       font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin: -18px 0 28px 2px;
-    }
-
-    h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 12px;
+      color: var(--faint);
     }
 
     .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 28px;
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
     }
 
     .step {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
     }
 
-    .step-num {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-
-    .step-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    .step-desc {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    .warning-box {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-left: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
-    }
-
-    .warning-box h3 {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .warning-box p {
-      font-size: 0.87rem;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
-    }
-    .warning-box p:last-child { margin-bottom: 0; }
-
-    details.security-details {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
-    }
-
-    details.security-details summary {
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
+    .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--line);
       color: var(--text);
-      list-style: none;
+      font-size: 0.78rem;
+      font-weight: 600;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
-    details.security-details summary::-webkit-details-marker { display: none; }
-    details.security-details summary::after {
-      content: "+";
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-      font-weight: 500;
+
+    .step-text {
+      font-size: 0.96rem;
+      color: var(--text);
+      line-height: 1.5;
     }
-    details.security-details[open] summary::after { content: "−"; }
+
+    .step-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .security {
+      margin-top: 56px;
+      text-align: left;
+    }
+
+    .security summary {
+      font-size: 0.84rem;
+      color: var(--faint);
+      cursor: pointer;
+      list-style: none;
+      text-align: center;
+      transition: color 0.15s;
+    }
+    .security summary::-webkit-details-marker { display: none; }
+    .security summary:hover { color: var(--muted); }
+    .security summary::after { content: "  ▾"; }
+    .security[open] summary::after { content: "  ▴"; }
 
     .sec-body {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--text-secondary);
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.65;
     }
-
     .sec-body p { margin-bottom: 12px; }
     .sec-body p:last-child { margin-bottom: 0; }
     .sec-body strong { color: var(--text); font-weight: 600; }
 
-    .hash-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin: 8px 0 14px;
-    }
-
-    .hash-text {
+    .hash {
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text);
       word-break: break-all;
-      flex: 1;
+      background: var(--line);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin: 6px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
+    .hash span { flex: 1; }
 
     .copy-btn {
       background: none;
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.75rem;
+      border: none;
+      color: var(--accent);
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .copy-btn:hover { color: var(--text); border-color: var(--text-secondary); }
-
-    .audit-note {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      margin-top: 6px;
-    }
-    .audit-note strong { color: var(--text); }
 
     footer {
-      max-width: 720px;
+      max-width: 520px;
+      width: 100%;
       margin: 0 auto;
-      padding: 22px 24px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
+      padding: 24px 24px 36px;
       display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      justify-content: center;
+      gap: 20px;
+      font-size: 0.8rem;
+      color: var(--faint);
     }
+    footer a { color: var(--faint); }
+    footer a:hover { color: var(--muted); text-decoration: none; }
 
-    .footer-links { display: flex; gap: 16px; }
-
-    @media (max-width: 640px) {
-      .steps { grid-template-columns: 1fr; }
-      h1 { font-size: 1.55rem; }
+    @media (max-width: 480px) {
+      main { padding-top: 56px; }
+      h1 { font-size: 1.85rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav">
-      <a class="nav-brand" href="/">Karya Nest</a>
-      <div class="nav-right">
-        <a class="nav-link" href="https://play.google.com/store/apps/details?id=com.onelink.pctrackpad" target="_blank" rel="noopener">Android App</a>
-        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        </button>
-      </div>
-    </div>
+    <a class="brand" href="/">Karya Nest</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
   </header>
 
   <main>
-    <div class="hero">
-      <img class="app-icon" src="./icon.png" alt="OneLink PC Companion icon">
-      <div>
-        <h1>OneLink PC Companion</h1>
-        <p class="subtitle">Local Wi-Fi receiver for trackpad, keyboard, remote screen, PC audio, file explorer &amp; Xbox 360 gamepad.</p>
-      </div>
-    </div>
+    <img class="app-icon" src="./icon.png" alt="OneLink icon">
+    <h1>OneLink for Windows</h1>
+    <p class="tagline">Control your PC from your phone over Wi-Fi.</p>
 
-    <div class="download-card">
-      <div class="dl-meta">
-        <div><strong>onelink-companion.exe</strong> · Version 1.5.3</div>
-        <div>Windows 10 / 11 (64-bit) · 1.06 MB single file · No installer</div>
-      </div>
-      <a class="btn-primary" href="./onelink-companion.exe" download="onelink-companion.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download for Windows
-      </a>
-    </div>
-    <p class="store-note">Direct download while our Microsoft Store release is being prepared. Zero ads, zero accounts, zero cloud relay.</p>
+    <a class="cta" href="./onelink-companion.exe" download="onelink-companion.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download for Windows
+    </a>
+    <p class="meta">Windows 10 &amp; 11 · 1 MB · v1.5.3</p>
 
-    <h2>Quick setup</h2>
-    <div class="steps">
+    <section class="steps" aria-label="How to set up">
       <div class="step">
-        <div class="step-num">STEP 1</div>
-        <div class="step-title">Run the app</div>
-        <div class="step-desc">Double-click <code>onelink-companion.exe</code>. It runs quietly in your system tray.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">STEP 2</div>
-        <div class="step-title">Allow local Wi-Fi</div>
-        <div class="step-desc">If Windows Firewall asks, allow it on <strong>Private networks</strong> so your phone can reach your PC.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">STEP 3</div>
-        <div class="step-title">Pair from phone</div>
-        <div class="step-desc">Open <a href="https://play.google.com/store/apps/details?id=com.onelink.pctrackpad" target="_blank" rel="noopener">OneLink PC Trackpad</a> on Android and tap your PC.</div>
-      </div>
-    </div>
-
-    <div class="warning-box">
-      <h3>Why does Windows SmartScreen show a warning?</h3>
-      <p>Direct downloads aren't signed with a commercial code-signing certificate yet, so Windows shows <em>"Windows protected your PC"</em> for any new unsigned executable it hasn't seen often.</p>
-      <p>To continue, click <strong>More info</strong> → <strong>Run anyway</strong>. We plan to publish OneLink PC Companion on the <strong>Microsoft Store</strong> soon so Windows can verify and update it automatically without this warning.</p>
-    </div>
-
-    <details class="security-details">
-      <summary>Security &amp; safety details</summary>
-      <div class="sec-body">
-        <p><strong>100% local network only:</strong> All input, screen video, audio, and file transfers travel directly between your phone and your PC over local Wi-Fi. No cloud servers or telemetry.</p>
-        <p><strong>SHA-256 checksum</strong> (<code>onelink-companion.exe</code> v1.5.3):</p>
-        <div class="hash-row">
-          <span class="hash-text" id="shaText">52457d5856f029dc57b8db67890f3d16bf5d43422ff270cbe5c14ce6e7228195</span>
-          <button class="copy-btn" id="copyHashBtn" type="button">Copy</button>
+        <span class="num">1</span>
+        <div class="step-text">
+          Open the downloaded file.
+          <span class="step-sub">No installer needed. It sits quietly near your clock.</span>
         </div>
-        <p><strong>VirusTotal scan:</strong> You can inspect or scan this exact file hash on <a href="https://www.virustotal.com/gui/file/52457d5856f029dc57b8db67890f3d16bf5d43422ff270cbe5c14ce6e7228195" target="_blank" rel="noopener">VirusTotal</a> before running it.</p>
-        <p><strong>Source code audit:</strong> Want to inspect or audit the Windows Companion source code? Email <a href="mailto:hello@karyanest.com">hello@karyanest.com</a> and we'll share the source for review.</p>
-        <p><strong>Optional gamepad driver:</strong> Mouse, keyboard, remote screen, audio, files, and stats work out of the box. Virtual Xbox 360 gamepad input uses the optional third-party <strong>ViGEmBus</strong> driver if installed on your PC.</p>
+      </div>
+
+      <div class="step">
+        <span class="num">2</span>
+        <div class="step-text">
+          If Windows shows a warning, click <strong>More info → Run anyway</strong>.
+          <span class="step-sub">This happens only because it isn't on the Microsoft Store yet. Coming soon.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">3</span>
+        <div class="step-text">
+          Open <a href="https://play.google.com/store/apps/details?id=com.onelink.pctrackpad" target="_blank" rel="noopener">OneLink on your phone</a> and tap your PC.
+          <span class="step-sub">If Firewall asks, allow it on Private networks.</span>
+        </div>
+      </div>
+    </section>
+
+    <details class="security">
+      <summary>Security details &amp; source audit</summary>
+      <div class="sec-body">
+        <p>Everything stays on your local Wi-Fi. No cloud servers, accounts, or ads.</p>
+        <p><strong>Check the file:</strong> view on <a href="https://www.virustotal.com/gui/file/52457d5856f029dc57b8db67890f3d16bf5d43422ff270cbe5c14ce6e7228195" target="_blank" rel="noopener">VirusTotal</a> or verify the SHA-256 checksum:</p>
+        <div class="hash">
+          <span id="sha">52457d5856f029dc57b8db67890f3d16bf5d43422ff270cbe5c14ce6e7228195</span>
+          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+        </div>
+        <p><strong>Want to audit the code?</strong> Email <a href="mailto:hello@karyanest.com">hello@karyanest.com</a> and we'll share the source for review.</p>
       </div>
     </details>
-
-    <p class="audit-note">Want to audit the code before running it? Email <strong><a href="mailto:hello@karyanest.com">hello@karyanest.com</a></strong>.</p>
   </main>
 
   <footer>
-    <span>© 2026 Karya Nest.</span>
-    <div class="footer-links">
-      <a href="/onelink-pccompanion/privacy.html">Privacy Policy</a>
-      <a href="/apps.html">More Apps</a>
-    </div>
+    <a href="/onelink-pccompanion/privacy.html">Privacy</a>
+    <a href="https://play.google.com/store/apps/details?id=com.onelink.pctrackpad" target="_blank" rel="noopener">Android app</a>
+    <a href="mailto:hello@karyanest.com">hello@karyanest.com</a>
   </footer>
 
   <script>
@@ -448,11 +346,11 @@
       localStorage.setItem('theme', dark ? 'dark' : 'light');
     });
 
-    const copyBtn = document.getElementById('copyHashBtn');
-    const shaText = document.getElementById('shaText').textContent.trim();
+    const copyBtn = document.getElementById('copyBtn');
+    const sha = document.getElementById('sha').textContent.trim();
     copyBtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(shaText);
+        await navigator.clipboard.writeText(sha);
         copyBtn.textContent = 'Copied';
         setTimeout(() => copyBtn.textContent = 'Copy', 1800);
       } catch (_) {}
