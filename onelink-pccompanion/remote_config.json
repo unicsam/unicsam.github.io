@@ -12,7 +12,7 @@
     "message": "This version has a critical issue. Please update to continue."
   },
   "soft_update": {
-    "recommended_version_name": "1.0.33",
+    "recommended_version_name": "1.0.38",
     "title": "New Update Available",
     "message": "A newer build with improvements and fixes is ready."
   }
