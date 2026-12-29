@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service — TV Link (Universal TV Remote)</title>
+  <meta name="description" content="Terms of Service for TV Link (com.tvlink) by Karya Nest Softwares.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f7;
+      --text: #171717;
+      --text-secondary: #737373;
+      --border: #e5e5e5;
+    }
+
+    body.dark {
+      --bg: #0a0a0a;
+      --bg-subtle: #141414;
+      --text: #ededed;
+      --text-secondary: #a3a3a3;
+      --border: #262626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--border);
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .theme-btn:hover { border-color: var(--text-secondary); color: var(--text); }
+    .theme-btn svg { width: 16px; height: 16px; }
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    body.dark .icon-sun { display: block; }
+    body.dark .icon-moon { display: none; }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .app-name {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    p {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .highlight-box {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--text);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      margin-top: 64px;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="../index.html" class="nav-brand">Karya Nest Softwares</a>
+      <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme">
+        <svg class="icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Terms of Service</h1>
+    <div class="app-name">TV Link — Universal TV Remote (com.tvlink)</div>
+    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 24px; font-weight: 500;">Last Updated: December 29, 2026</div>
+
+    <div class="highlight-box">
+      <p>By downloading or using TV Link (com.tvlink), you agree to these Terms of Service and our <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+
+    <h2>1. Permitted Use</h2>
+    <p>TV Link is provided to let you control compatible smart TVs and streaming devices that you own or have permission to control on your local network. You agree not to misuse the app, attempt unauthorized access to devices you do not own, or reverse engineer the app's licensing or security features.</p>
+
+    <h2>2. Optional ADB / Developer Mode Connections</h2>
+    <p>Some features may optionally use local ADB (Android Debug Bridge) over Wi-Fi when explicitly enabled by you on your own device. You are responsible for enabling or disabling debugging settings on your TV and keeping your local network secure.</p>
+
+    <h2>3. Purchases, Subscriptions &amp; Refunds</h2>
+    <ul>
+      <li>Optional Pro upgrades and subscriptions are processed by <strong>Google Play Billing</strong> and managed via <strong>RevenueCat</strong>.</li>
+      <li>Subscriptions automatically renew unless canceled in your Google Play account settings before the renewal date.</li>
+      <li>All billing, cancellations, and refund requests are governed by Google Play's policies.</li>
+      <li>Free users may see advertisements served via Google AdMob, which can be removed by upgrading to Pro or using available ad-free reward options.</li>
+    </ul>
+
+    <h2>4. Third-Party Brands &amp; Compatibility</h2>
+    <p>TV Link is an independent utility developed by <strong>Karya Nest Softwares</strong> and is not affiliated with, endorsed by, or sponsored by Google, Android TV, LG Electronics, Samsung Electronics, Roku, Amazon, or Apple. All trademarks belong to their respective owners. Compatibility may vary by TV model, firmware version, and network configuration.</p>
+
+    <h2>5. Disclaimer &amp; Limitation of Liability</h2>
+    <p>The app is provided "as is" and "as available" without warranties of any kind. To the maximum extent permitted by law, Karya Nest Softwares shall not be liable for any indirect, incidental, or consequential damages arising from your use of the app or third-party device firmware changes.</p>
+
+    <h2>6. Changes to These Terms</h2>
+    <p>We may update these Terms from time to time. Continued use of the app after updates constitutes acceptance of the revised Terms.</p>
+
+    <h2>7. Contact Us</h2>
+    <p>Questions about these Terms can be sent to <a href="mailto:karyanest@gmail.com">karyanest@gmail.com</a>.</p>
+
+    <footer>
+      &copy; 2026 Karya Nest Softwares. All rights reserved. &middot; <a href="privacy.html">Privacy Policy</a>
+    </footer>
+  </main>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark') document.body.classList.add('dark');
+
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
